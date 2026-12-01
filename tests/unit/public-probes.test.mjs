@@ -14,7 +14,9 @@ function staticResponse(path) {
   const values = {
     '/guides/release.json': { revision, simulated: true, contract: '1.0.0', packages: '1.0.0' },
     '/openapi.yaml': 'version: 1.0.0', '/guides/': 'PUBLIC_DEMO.md',
-    '/guides/docs/PUBLIC_DEMO.md': 'Operations', '/docs': 'API', '/': '<div id="root"></div>',
+    '/guides/docs/PUBLIC_DEMO.md': 'Operations', '/docs': 'API',
+    '/': '<h1>The open-source credit ledger for AI and API products.</h1><a href="/console.html">Run the demo</a>',
+    '/console.html': '<div id="root"></div>',
   };
   assert.ok(Object.hasOwn(values, path), `Unexpected probe: ${path}`);
   const value = values[path];
@@ -46,6 +48,21 @@ test('frequent liveness probes never invoke database readiness, even during a da
   assert.equal(result.check, 'public_liveness');
   assert.equal(reads, 0);
   assert.ok(!requests.some(path => path === '/ready' || path.startsWith('/demo/') || path.startsWith('/v1/')));
+});
+
+test('liveness validates the static homepage and separate console without provisioning', async () => {
+  for (const brokenPath of ['/', '/console.html']) {
+    const fetchImpl = async url => {
+      if (url.pathname === '/health') return Response.json({ ok: true });
+      if (url.pathname === '/metrics') return new Response('', { status: 404 });
+      if (url.pathname === brokenPath) return new Response('<html>Wrong page</html>');
+      return staticResponse(url.pathname);
+    };
+    await assert.rejects(
+      runPublicDemoCheck({ baseUrl: 'https://demo.test/', mode: 'liveness', fetchImpl }),
+      { step: brokenPath === '/' ? 'landing page' : 'demo console' },
+    );
+  }
 });
 
 test('explicit readiness is fresh, fails on outage/overdue cleanup and recovers without restarting', async t => {
