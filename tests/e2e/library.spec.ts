@@ -5,7 +5,7 @@ const sections = (page: Page) => page.getByRole('navigation', { name: 'Workspace
 const modes = (page: Page) => page.getByRole('group', { name: 'Integration mode' });
 
 async function ready(page: Page) {
-  await page.goto('/');
+  await page.goto('/console.html');
   await expect(page.getByTestId('account-wallet:alice')).toContainText('100.00 USD');
 }
 async function library(page: Page) {
@@ -81,6 +81,7 @@ test('one switch covers all sections and preserves cross-mode posting identity',
 });
 
 for (const scenario of [
+  'AI/API credit wallet',
   'Wallet',
   'Marketplace',
   'Authorization & capture',

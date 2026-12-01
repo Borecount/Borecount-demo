@@ -66,28 +66,18 @@ export function App() {
           </a>
         </nav>
       </header>
-      <section className="hero">
+      <section className="hero console-intro">
         <div className="hero-intro">
-          <p className="eyebrow">OPEN-SOURCE FINANCIAL INFRASTRUCTURE</p>
-          <h1>The ledger layer for products that move money.</h1>
-          <p className="hero-copy">
-            Build wallets, marketplaces, payouts, and stored-value products without maintaining
-            double-entry invariants in application code.
-          </p>
-          <div className="hero-actions">
-            <a className="button-link primary" href="#flows">
-              Try the live demo
-            </a>
-            <a
-              className="button-link secondary"
-              href="mailto:herman.klushin@gmail.com?subject=Borecount%20design%20partnership"
-            >
-              Become a design partner
-            </a>
-          </div>
-          <p className="hero-note">
-            Built for Node.js teams · PostgreSQL-backed · Framework-agnostic core
-          </p>
+        <p className="eyebrow">INTERACTIVE REFERENCE APPLICATION</p>
+        <h1>Try the AI/API credit wallet.</h1>
+        <p className="hero-copy">
+          Grant 100 credits, reserve 20, simulate a cost of 12, capture 12 and release 8.
+          Inspect the final 88 credits and ledger history.
+        </p>
+        <p className="hero-note">
+          Start with a new sandbox. Demo credits use the existing USD/EUR assets:
+          100 minor units = 1 credit. No AI request or real payment is made.
+        </p>
         </div>
         <LedgerExample />
       </section>
@@ -131,7 +121,7 @@ export function App() {
           {scenarios.map((s, i) => (
             <button
               className="scenario-card"
-              disabled={!session || busy}
+              disabled={!session || busy || sandbox.accounts.length === 0}
               key={s.name}
               onClick={() => {
                 setScenario(i);
@@ -141,7 +131,7 @@ export function App() {
               }}
             >
               <span className="scenario-number">
-                0{i + 1} <span>↗</span>
+                {i === 0 ? 'RECOMMENDED' : `0${i + 1}`} <span>↗</span>
               </span>
               <ScenarioPreview scenario={s.name} />
               <h3>{s.name}</h3>

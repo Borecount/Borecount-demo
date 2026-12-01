@@ -23,7 +23,7 @@ test('money, entries, CSV and credential redaction preserve integration invarian
 });
 
 async function ready(page: import('@playwright/test').Page) {
-  await page.goto('/');
+  await page.goto('/console.html');
   await expect(page.getByTestId('account-wallet:alice')).toContainText('100.00 USD');
 }
 async function tab(page: import('@playwright/test').Page, name: string) {

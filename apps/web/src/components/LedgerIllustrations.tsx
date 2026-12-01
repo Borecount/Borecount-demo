@@ -30,6 +30,16 @@ export function LedgerExample() {
 export function ScenarioPreview({ scenario }: { scenario: string }) {
   return (
     <span className="scenario-preview" aria-hidden="true">
+      {scenario === 'AI/API credit wallet' && <>
+        <span className="preview-total">Grant <b>100 credits</b></span>
+        <span className="preview-split"><span>Reserve<b>20</b></span><span>Capture<b>12</b></span></span>
+        <span className="preview-foot">Release 8 · 88 credits left</span>
+      </>}
+      {scenario === 'Failed AI request' && <>
+        <span className="preview-total">Reserve <b>20 credits</b></span>
+        <span className="preview-credit"><span>Execution failed</span><b>Release 20</b></span>
+        <span className="preview-foot">No usage posting</span>
+      </>}
       {scenario === 'Wallet' && <>
         <span className="preview-wallets"><span>Alice<b>75.00</b></span><i>→</i><span>Bob<b>25.00</b></span></span>
         <span className="preview-foot">25.00 transferred</span>

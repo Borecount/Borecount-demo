@@ -399,3 +399,28 @@ main { width: min(1440px, calc(100% - 72px)); }
   .button-link, .scenario-card { transition: none; }
   .button-link:hover, .scenario-card:hover { transform: none; }
 }
+
+/* Static marketing pages share the console's established palette and typography. */
+.marketing header nav { flex-wrap: wrap; justify-content: flex-end; }
+.marketing p, .marketing li { line-height: 1.65; }
+.marketing a { text-underline-offset: 3px; }
+.marketing .hero h1 { font-size: clamp(44px, 6.7vw, 100px); }
+.credit-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0 0 28px; }
+.credit-flow li { border: 1px solid #dfe5eb; border-radius: 14px; padding: 24px; background: #fff; }
+.credit-flow h3 { font: 500 28px Georgia, serif; margin: 0 0 18px; }
+.credit-flow p { color: #607084; }
+.credit-flow span { font-size: 14px; color: #32644d; }
+.marketing .capabilities { gap: 48px; }
+.marketing .capability-grid article { min-height: 0; }
+.marketing .capability-grid h3 { margin: 0 0 14px; }
+.marketing .capability-grid p, .marketing .panel p { font-size: 16px; }
+.marketing-section { padding: 56px 0; max-width: 900px; }
+.marketing .hero-note, .marketing nav a, .marketing footer a { font-size: 14px; }
+.marketing .partner-cta .secondary { color: #fff; border-color: #8396ab; }
+.marketing .partner-cta .primary { background: #e8eff5; color: #162b40; }
+.console-intro.hero { padding-top: 56px; }
+.console-intro.hero h1 { font-size: clamp(42px, 5vw, 70px); }
+@media (max-width: 1000px) { .credit-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .marketing .capabilities, .marketing .partner-cta { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 520px) { .credit-flow { grid-template-columns: 1fr; } .marketing header { height: auto; min-height: 76px; gap: 16px; } .marketing header nav { gap: 8px 12px; } .marketing .capability-grid { grid-template-columns: 1fr; } .marketing .partner-cta { padding: 24px; } }
+
+.marketing .hero { display: block; }

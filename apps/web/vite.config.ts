@@ -14,6 +14,14 @@ export default defineConfig(({ mode }) => {
     envDir,
     define: { 'import.meta.env.VITE_PUBLIC_URL': JSON.stringify(publicUrl.href) },
     plugins: [react()],
+    build: {
+      rollupOptions: {
+        input: {
+          main: fileURLToPath(new URL('./index.html', import.meta.url)),
+          console: fileURLToPath(new URL('./console.html', import.meta.url)),
+        },
+      },
+    },
     server: {
       port: 5173,
       proxy: {

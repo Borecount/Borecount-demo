@@ -1,24 +1,73 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111827" />
-    <meta
-      name="description"
-      content="Explore Borecount, an open-source double-entry ledger for wallets, marketplaces, payouts, and stored-value products."
-    />
-    <meta property="og:title" content="Borecount — Double-entry ledger infrastructure" />
-    <meta
-      property="og:description"
-      content="Move value, inspect every entry, and evaluate Borecount in a live reference application."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="%VITE_PUBLIC_URL%" />
-    <title>Borecount — Double-entry ledger infrastructure</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#162b40" />
+  <title>Borecount — Open-source credit ledger for AI and API products</title>
+  <meta name="description" content="Reserve credits before execution, capture actual usage costs and release unused funds. Embeddable TypeScript double-entry ledger with PostgreSQL persistence." />
+  <link rel="canonical" href="%VITE_PUBLIC_URL%" />
+  <meta property="og:title" content="Borecount — The open-source credit ledger for AI and API products" />
+  <meta property="og:description" content="Reserve credits before execution. Capture actual usage costs. Release unused funds. Keep every balance change auditable." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="%VITE_PUBLIC_URL%" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Borecount — Open-source credit ledger" />
+  <meta name="twitter:description" content="Prepaid credits for AI and API products. TypeScript, PostgreSQL, double-entry accounting." />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body class="marketing">
+<main>
+  <header>
+    <a class="brand" href="/"><span class="mark">B</span>Borecount</a>
+    <nav aria-label="Main navigation"><a href="#workflow">Workflow</a><a href="/guides/index.html">Guides</a><a href="https://github.com/Borecount/Borecount">GitHub</a></nav>
+  </header>
+  <section class="hero">
+    <p class="eyebrow">OPEN-SOURCE · TYPESCRIPT · POSTGRESQL</p>
+    <h1>The open-source credit ledger for AI and API products.</h1>
+    <p class="hero-copy">Reserve credits before execution. Capture actual usage costs. Release unused funds. Keep every balance change auditable.</p>
+    <div class="hero-actions">
+      <a class="button-link primary" href="/console.html">Run the demo</a>
+      <a class="button-link secondary" href="https://github.com/Borecount/Borecount">View on GitHub</a>
+      <a class="button-link secondary" href="https://github.com/Borecount/Borecount#try-borecount-self-hosted">Quick Start</a>
+    </div>
+    <p class="hero-note">Embeddable TypeScript double-entry ledger with PostgreSQL persistence.</p>
+  </section>
+  <div class="proof-strip hero-proof">
+    <div><strong>Reserve first</strong><span>Check capacity before execution</span></div>
+    <div><strong>Retry safely</strong><span>Idempotency by stable reference</span></div>
+    <div><strong>Protect balances</strong><span>Transactional concurrency controls</span></div>
+    <div><strong>Trace every change</strong><span>Balanced postings and history</span></div>
+  </div>
+  <section class="flow-guide" id="workflow" aria-labelledby="workflow-title">
+    <div class="section-intro"><p class="eyebrow">AI / API CREDIT WALLET</p><h2 id="workflow-title">Budget before the request. Settle after it.</h2><p>For AI SaaS, API products and developer infrastructure with prepaid balances and per-request spending caps. Your application measures usage and calculates the cost; Borecount records the credit movements.</p></div>
+    <ol class="credit-flow">
+      <li><h3>Grant 100</h3><p>Fund a credit wallet with a balanced issuance posting.</p><span>100 available</span></li>
+      <li><h3>Reserve 20</h3><p>Place a hold before starting an AI request.</p><span>80 available · 20 reserved</span></li>
+      <li><h3>Capture 12</h3><p>Simulate a usage cost of 12 and partially commit the hold.</p><span>88 posted · 8 still reserved</span></li>
+      <li><h3>Release 8</h3><p>Void the unused remainder. For a failed request, void the entire hold.</p><span>88 available · 0 reserved</span></li>
+    </ol>
+    <p class="flow-primer"><strong>grant → reserve → capture → release</strong><span>The API names are credit-grants, holds, commit and void. The demo uses USD/EUR minor units as simulated credits: 100 minor units = 1 demo credit. No real payment or AI call occurs.</span></p>
+    <p><a href="/console.html">Try the AI/API credit wallet and inspect its ledger history</a></p>
+  </section>
+  <section class="capabilities" aria-labelledby="balance-title">
+    <div class="section-intro"><p class="eyebrow">BEYOND A BALANCE COLUMN</p><h2 id="balance-title">Why not build your own balance tables?</h2><p>A mutable balance is easy to start with. Retries, concurrent requests, partial execution and expiring credits add a second problem: proving why that balance is correct.</p><p>Borecount supplies the transactional ledger primitives so your application can focus on its credit policy.</p></div>
+    <div class="capability-grid">
+      <article><h3>Idempotency</h3><p>Retry an identical request with its stable reference. Payload conflicts fail explicitly instead of silently posting twice.</p></article>
+      <article><h3>Concurrency protection</h3><p>Transactions, account and grant locking, and overdraft rules protect available capacity. Hosts still handle retryable database failures.</p></article>
+      <article><h3>Credit expiration</h3><p>Track grant lots and allocation lineage. Preview and run due expiration through explicit operations scheduled by your application; reserved capacity remains protected.</p></article>
+      <article><h3>Transaction history</h3><p>Inspect entries, captures and allocations. Reversals add compensating postings while preserving the original financial history.</p></article>
+    </div>
+  </section>
+  <section class="panel marketing-boundaries" aria-labelledby="boundaries-title">
+    <p class="eyebrow">A COMPONENT INSIDE YOUR APPLICATION</p><h2 id="boundaries-title">The transactional ledger layer.</h2>
+    <p>Borecount handles accounts, balanced postings, reservations, captures, releases and credit grant history. Your application owns metering, pricing, business spending limits, invoicing, external payments and deployment.</p>
+    <p>It is not a complete billing platform, payment processor, usage metering system, banking infrastructure, managed cloud service or compliance-certified product.</p>
+    <p>Before production, validate your workload, security, database roles, backups and recovery. Packages are pre-1.0; there is no published throughput or high-availability guarantee. <a href="https://github.com/Borecount/Borecount/blob/main/docs/integration/self-hosted-security.md">Read the deployment security guide</a> and <a href="https://github.com/Borecount/Borecount/blob/main/docs/product/limitations.md">known limitations</a>.</p>
+  </section>
+  <section class="marketing-section section-intro"><p class="eyebrow">ONE GENERAL-PURPOSE LEDGER</p><h2>More than AI credits.</h2><p>The same double-entry foundation supports internal wallets, marketplace splits, authorization and capture, promotional credits, reward balances and reconciliation. The demo retains Wallet, Marketplace, Authorization &amp; capture, Prepaid credits and Finance guides.</p><p><a href="https://github.com/Borecount/Borecount/blob/main/docs/product/overview.md">Explore supported use cases</a></p></section>
+  <section class="partner-cta"><div><p class="eyebrow">START WITH A REAL WORKFLOW</p><h2>See where every credit goes.</h2><p>Run a disposable sandbox or embed the packages in your own application. Public demo: simulated test data only, no uptime guarantee.</p></div><div class="hero-actions"><a class="button-link primary" href="/console.html">Run the demo</a><a class="button-link secondary" href="mailto:herman.klushin@gmail.com?subject=Borecount%20credit%20architecture">Discuss your credit architecture</a></div></section>
+  <footer><a class="brand" href="/"><span class="mark">B</span>Borecount</a><p>Open-source double-entry ledger infrastructure.</p><div><a href="/guides/index.html">Guides</a><a href="https://github.com/Borecount/Borecount">GitHub</a><a href="/docs?demo=1">API docs</a></div></footer>
+</main>
+</body>
 </html>
