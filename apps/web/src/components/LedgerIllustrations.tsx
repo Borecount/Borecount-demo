@@ -3,25 +3,32 @@ export function LedgerExample() {
   return (
     <figure className="ledger-example" aria-labelledby="ledger-example-title">
       <figcaption>
-        <span className="example-label">ILLUSTRATIVE POSTING · USD</span>
-        <h2 id="ledger-example-title">One transfer. Both sides accounted for.</h2>
-        <p>Alice pays Bob $25.00 from her wallet.</p>
+        <span className="example-label">ILLUSTRATIVE AI REQUEST · CREDITS</span>
+        <h2 id="ledger-example-title">Reserve 20. Settle 12.</h2>
+        <p>One request, from prepaid credits to actual usage.</p>
       </figcaption>
-      <table>
-        <caption className="sr-only">Balanced wallet transfer in USD, shown in major units</caption>
-        <thead><tr><th scope="col">Wallet</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead>
+      <table className="credit-request-example">
+        <caption className="sr-only">Illustrative credit wallet balances after each step, in demo credits</caption>
+        <thead>
+          <tr><th scope="col">Step</th><th scope="col">Posted</th><th scope="col">Available</th><th scope="col">Reserved</th></tr>
+        </thead>
         <tbody>
-          <tr><th scope="row">Alice <small>Customer liability</small></th><td>25.00</td><td>—</td></tr>
-          <tr><th scope="row">Bob <small>Customer liability</small></th><td>—</td><td>25.00</td></tr>
+          <tr><th scope="row">Grant 100</th><td>100</td><td>100</td><td>0</td></tr>
+          <tr><th scope="row">Reserve 20</th><td>100</td><td>80</td><td>20</td></tr>
+          <tr><th scope="row">Capture 12</th><td>88</td><td>80</td><td>8</td></tr>
+          <tr><th scope="row">Release 8</th><td>88</td><td>88</td><td>0</td></tr>
         </tbody>
-        <tfoot><tr><th scope="row"><span className="balanced-label">✓ Balanced</span></th><td>25.00</td><td>25.00</td></tr></tfoot>
       </table>
       <div className="example-balances">
-        <span className="example-label">DISPLAYED WALLET BALANCES</span>
-        <div><span>Alice</span><span>100.00 <span aria-hidden="true">→</span><span className="sr-only"> to </span> <strong>75.00</strong></span></div>
-        <div><span>Bob</span><span>0.00 <span aria-hidden="true">→</span><span className="sr-only"> to </span> <strong>25.00</strong></span></div>
+        <span className="example-label">AFTER THE REQUEST</span>
+        <div><span>Available to spend</span><strong>88 credits</strong></div>
+        <div><span>Actual usage captured</span><strong>12 credits</strong></div>
+        <div><span>Still reserved</span><strong>0 credits</strong></div>
       </div>
-      <p className="example-note">Credit-normal wallets: a debit lowers the balance; a credit raises it. API amounts use minor units.</p>
+      <p className="example-note">
+        Capture posts the usage cost. Release frees the unused reservation without another
+        usage charge. These illustrative values match the first guided scenario.
+      </p>
     </figure>
   );
 }
