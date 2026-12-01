@@ -424,3 +424,29 @@ main { width: min(1440px, calc(100% - 72px)); }
 @media (max-width: 520px) { .credit-flow { grid-template-columns: 1fr; } .marketing header { height: auto; min-height: 76px; gap: 16px; } .marketing header nav { gap: 8px 12px; } .marketing .capability-grid { grid-template-columns: 1fr; } .marketing .partner-cta { padding: 24px; } }
 
 .marketing .hero { display: block; }
+
+/* Give the console introduction equal weight beside its credit workflow example. */
+.console-intro.hero h1 { margin-bottom: 36px; }
+.console-intro .hero-copy { font-size: clamp(20px, 1.65vw, 23px); line-height: 1.65; }
+.console-intro .hero-context { max-width: 58ch; margin: 22px 0 0; color: #5c6878; font-size: 18px; line-height: 1.75; }
+.console-intro .hero-note { margin-top: 24px; font-size: 14px; line-height: 1.75; }
+.ledger-example .credit-request-example th:first-child { width: 34%; }
+.ledger-example .credit-request-example th, .ledger-example .credit-request-example td { font-size: 13px; }
+.ledger-example .credit-request-example thead th { font-size: 10px; }
+.ledger-example .credit-request-example tbody tr:last-child { background: #f4f8f5; }
+@media (max-width: 520px) {
+  .console-intro.hero h1 { margin-bottom: 28px; }
+  .console-intro .hero-context { font-size: 17px; }
+  .ledger-example .credit-request-example th, .ledger-example .credit-request-example td { font-size: 12px; }
+  .ledger-example .credit-request-example thead th { font-size: 9px; }
+}
+
+/* Keep seven guides balanced as four cards, then three centered cards. */
+.flow-guide .scenario-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.flow-guide .scenario-card { flex: 0 0 calc((100% - 48px) / 4); min-width: 0; }
+@media (max-width: 999px) {
+  .flow-guide .scenario-card { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 560px) {
+  .flow-guide .scenario-card { flex-basis: 100%; }
+}

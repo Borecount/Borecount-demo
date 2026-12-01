@@ -68,16 +68,21 @@ export function App() {
       </header>
       <section className="hero console-intro">
         <div className="hero-intro">
-        <p className="eyebrow">INTERACTIVE REFERENCE APPLICATION</p>
-        <h1>Try the AI/API credit wallet.</h1>
-        <p className="hero-copy">
-          Grant 100 credits, reserve 20, simulate a cost of 12, capture 12 and release 8.
-          Inspect the final 88 credits and ledger history.
-        </p>
-        <p className="hero-note">
-          Start with a new sandbox. Demo credits use the existing USD/EUR assets:
-          100 minor units = 1 credit. No AI request or real payment is made.
-        </p>
+          <p className="eyebrow">INTERACTIVE REFERENCE APPLICATION</p>
+          <h1>Try the AI/API credit wallet.</h1>
+          <p className="hero-copy">
+            Reserve credits before an AI request. Capture the actual cost when it finishes,
+            then release what you didn’t use.
+          </p>
+          <p className="hero-context">
+            Follow a prepaid wallet from 100 credits to a final balance of 88: reserve 20,
+            simulate a cost of 12, capture 12 and release 8. Switch between REST API and
+            TypeScript Library mode to inspect the same workflow, its requests and ledger history.
+          </p>
+          <p className="hero-note">
+            Start with a new sandbox. This is simulated usage: no AI request or real payment
+            is made. The demo uses USD/EUR assets, with 100 minor units per credit.
+          </p>
         </div>
         <LedgerExample />
       </section>
