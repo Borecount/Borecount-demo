@@ -48,6 +48,60 @@ const post = (path: string, body?: Record<string, Json>): DemoRequest => ({
 const get = (path: string): DemoRequest => ({ method: 'GET', path });
 export const operations: Operation[] = [
   {
+    id: 'ai-grant',
+    area: 'Credits',
+    title: 'Grant 100 AI credits',
+    help: 'Start in a fresh sandbox. Issue 100 demo credits (10000 minor units). Retry the identical request to verify idempotency.',
+    build: (c, r) =>
+      post('/v1/credit-grants', {
+        ledger_id: c.ledger,
+        account_id: account(c, 'credits'),
+        funding_account_id: account(c, 'funding'),
+        reference: r,
+        amount_minor: '10000',
+      }),
+  },
+  {
+    id: 'ai-reserve',
+    area: 'Credits',
+    title: 'Reserve 20 AI credits',
+    help: 'Before simulated execution, reserve 20 credits. Posted balance stays unchanged; reserving 20 from 100 leaves 80 available. The host chooses this per-request spending cap.',
+    build: (c, r) =>
+      post('/v1/holds', {
+        ledger_id: c.ledger,
+        reference: r,
+        currency: c.currency,
+        description: 'AI request credit reservation',
+        entries: entries(c, '2000', 'credits', 'usage'),
+      }),
+  },
+  {
+    id: 'ai-capture',
+    area: 'Credits',
+    title: 'Capture 12 AI credits',
+    help: 'Simulated usage cost is 12 credits, calculated by the host. Commit 1200 minor units of the selected hold; 8 credits remain reserved. No AI call or usage metering occurs.',
+    build: (c, r) => post(`/v1/holds/${c.hold}/commit`, { reference: r, amount_minor: '1200' }),
+  },
+  {
+    id: 'ai-balance',
+    area: 'Credits',
+    title: 'Inspect final credit balance',
+    help: 'After grant 100 → reserve 20 → capture 12 → void, remaining_minor should be 8800 (88 credits). The next history step shows closing available capacity and reservation movements. Other activity changes this result.',
+    build: (c) => get(`/v1/accounts/${account(c, 'credits')}/credit-balance`),
+  },
+  {
+    id: 'ai-history',
+    area: 'Credits',
+    title: 'Inspect AI ledger history',
+    help: 'Inspect issuance, reservation, usage capture and release in the credit statement, linked to source transactions and holds. After the recommended flow, closing_available_minor is 8800 (88 credits). Follow next_cursor for additional pages.',
+    build: (c) =>
+      get(`/v1/accounts/${account(c, 'credits')}/credit-statement?${new URLSearchParams({
+        from: new Date(Date.now() - 86400000).toISOString(),
+        as_of: new Date().toISOString(),
+        limit: '25',
+      })}`),
+  },
+  {
     id: 'ledger',
     area: 'Accounts',
     title: 'Create ledger',

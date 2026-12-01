@@ -22,7 +22,7 @@ await copyFile('ARCHITECTURE.md', `${out}/ARCHITECTURE.md`);
 await writeFile(`${out}/release.json`, JSON.stringify({ revision, packages: version, contract: version, runtime: 'Node.js 22', postgres: '16', simulated: true }, null, 2) + '\n');
 await writeFile(`${out}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Borecount evaluation guides</title>
 <style>body{font:18px/1.6 system-ui;max-width:760px;margin:48px auto;padding:0 24px;background:#f8fafc;color:#172438}a{color:#215dcc}li{margin:12px 0}code{overflow-wrap:anywhere}</style>
-<nav><a href="/">Sandbox &amp; pilot contact</a> · <a href="/docs?demo=1">API documentation</a></nav>
+<nav><a href="/console.html">Sandbox &amp; pilot contact</a> · <a href="/docs?demo=1">API documentation</a></nav>
 <h1>Free evaluation and self-hosting guides</h1><p>Simulated test data only. The public sandbox is disposable, has no uptime guarantee, and cannot accept real funds or customer data. Self-hosting guidance is free; pilots require manual agreement.</p>
 <p>Package and API contract version: <strong>${version}</strong><br>Host revision: <code>${revision}</code></p>
 <p>These Markdown guides are copied from this exact host release. They remain accessible without signup or commercial enrollment.</p>

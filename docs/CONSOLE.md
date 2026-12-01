@@ -4,7 +4,7 @@ Run `npm run demo` after the README environment setup. The global **REST API / L
 
 All displayed request amounts are decimal strings in minor units; display uses the provisioned asset scale. USD and EUR use scale 2 and separate default ledgers with different seeded accounts and opening balances (Alice: 100.00 USD; Eva: 175.00 EUR). Each transaction or hold uses one currency; there are no cross-currency transfers or FX conversion. **Demo UI limitation:** the interface assumes one currency per ledger and does not support mixed-currency accounts within a ledger. This is a demo constraint, not a library restriction.
 
-The **Guided demo** section sits above the workspace. Its five flow cards open the first step in the relevant workspace tab. In REST API mode, steps open editable HTTP requests; in Library mode, they open method calls with arguments, example code, and results. The section also explains the platform-side wallet accounting convention.
+The **Guided demo** section sits above the workspace. Its seven flow cards open the first step in the relevant workspace tab. In REST API mode, steps open editable HTTP requests; in Library mode, they open method calls with arguments, example code, and results. The section also explains the platform-side wallet accounting convention.
 
 ## Workspace
 
@@ -41,3 +41,13 @@ Read panels accept endpoint-specific `where` JSON, for example `{"status":{"eq":
 The Holds panel uses one cursor-paginated list from `GET /v1/holds`, scoped to the selected ledger. Choose **All states**, **Active (HELD)**, **Applied (APPLIED)**, or **Voided (VOIDED)** to filter the same list; changing the state clears the current cursor. Pages default to 50 holds.
 
 In REST API mode, business requests use the public `/v1` contract with the session's SERVICE bearer. Library mode calls the allowlisted services directly on the demo server, scoped to the active sandbox. Both modes share authenticated tenant read/write quotas and report concurrency limits. Library reads consume the read quota, while mutations consume the write quota; HTTP POST is only the bridge transport. The host owns session metadata and tenant provisioning; financial rules remain in the released packages.
+
+## Recommended AI/API evaluation
+
+Open `/console.html` and select **AI/API credit wallet** first in a fresh sandbox. Execute
+Grant 100 → Reserve 20 → Capture simulated usage of 12 → Void remaining 8 → Inspect balance
+→ Inspect credit statement → Inspect grant allocations. The final remaining and available
+capacity is 88 credits (8800 USD/EUR minor units). Credit statements include hold reserve/release
+movements; ordinary transaction history contains issuance and capture postings, not a separate
+financial transaction for reserve or void. The optional **Failed AI request** guide releases
+an uncaptured hold after simulated failure; fund credits first. Existing guides are retained.

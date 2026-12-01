@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('fresh visitor finds test-data notice, free release guides, a posting and manual pilot contact', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/console.html');
   await expect(page.getByRole('note')).toContainText('Simulated test data only');
   await expect(page.getByTestId('account-wallet:alice')).toContainText('100.00 USD');
   await expect(page.getByRole('link', { name: 'discuss a manually approved pilot' })).toHaveAttribute('href', /^mailto:/);

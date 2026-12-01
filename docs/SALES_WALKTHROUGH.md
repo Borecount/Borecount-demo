@@ -12,3 +12,14 @@
 REST API mode calls `/v1` directly. Library mode invokes allowlisted library services on the demo server. Financial behavior belongs to the released library and PostgreSQL adapter; the host owns private session provisioning and demo assets. Administrative endpoints correctly return 403 for sandbox SERVICE credentials.
 
 For a partner discussion, map one real business event to a balanced transaction, identify the available balances it needs, and agree how references and provider IDs map into the API. Follow [HOSTED_DEMO.md](HOSTED_DEMO.md) for private deployment and [CONSOLE.md](CONSOLE.md) for all scenarios.
+
+## Lead with AI/API prepaid credits
+
+Start at the static homepage, then choose **Run the demo**. In a new sandbox use **AI/API credit
+wallet**, the first recommended guide: grant 100, reserve 20, simulate host usage cost 12,
+capture 12 and release 8. Show the final 88 credits and credit statement with issuance,
+reservation, consumption and release. Explain that 100 minor units represent one simulated
+credit in the existing USD/EUR demo assets. No AI request, pricing or metering is implemented.
+Then choose **Failed AI request** to reserve 20 and release it entirely; no usage posting occurs.
+The existing walkthrough remains available for other use cases. Metering, pricing,
+invoicing, external payments and deployment are host responsibilities.
