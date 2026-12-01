@@ -1,6 +1,6 @@
 # Public metadata proposal
 
-These are reviewable proposals, not changes to GitHub settings or published npm metadata.
+The repository descriptions, topics and homepage links below were applied on 2026-12-01 following user approval. Package metadata remains a proposal; no npm release was authorized.
 
 ## GitHub repositories
 
@@ -14,11 +14,11 @@ Main topics: `ledger`, `double-entry-accounting`, `typescript`, `postgresql`, `p
 Demo topics: `borecount`, `ledger`, `prepaid-credits`, `ai-saas`, `typescript`, `fastify`, `react`,
 `postgresql`, `demo`.
 
-Checked on 2026-12-01: the public main repository description is "financial core infrastructure";
-the demo still says "Demo Fastify application using LuxLedger packages from npm."
+Before this update on 2026-12-01, the public main repository description was "financial core infrastructure";
+the demo said "Demo Fastify application using LuxLedger packages from npm."
 Sources: [main repository](https://github.com/Borecount/Borecount),
 [demo repository](https://github.com/Borecount/Borecount-demo).
-Replace the latter in GitHub About after approval. Keep historical database, migration, backup
+Both repository descriptions and topics are now updated. Keep historical database, migration, backup
 and existing Render service identifiers unchanged.
 
 ## Package descriptions and npm README links
@@ -68,9 +68,8 @@ none was added, avoiding unsupported ratings, offers or service claims.
 
 ## Manual follow-up and limits
 
-- Review and separately approve publication, push/deployment and GitHub About/topics changes.
-- Confirm the existing public email channel remains monitored before deployment. The CTA reuses
-  the previously published mailto contact; no message was sent.
+- Push and deployment are authorized for this website/demo update; verify the released revision after deployment.
+- The user confirmed that herman.klushin@gmail.com is available for the architecture CTA. No message was sent.
 - The new `/console.html` link is local until this commit is deployed. Existing root-domain links
   continue to resolve to the homepage, which exposes Run the demo.
 - Publish revised individual npm READMEs/descriptions only in a separately authorized release.

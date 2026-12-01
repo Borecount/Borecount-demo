@@ -20,7 +20,7 @@
 - Updated the main repository README with the problem, real service example, Quick Start,
   balance-table comparison, product boundaries, production limitations and other use cases.
 - Audited public repository/npm metadata and supplied proposals in [PUBLIC_METADATA.md](PUBLIC_METADATA.md).
-  The stale demo GitHub description requires a separately authorized settings change.
+  Following user approval, both repositories now have the proposed descriptions, topics and homepage links.
 
 ## Changed files
 
@@ -30,6 +30,7 @@ In Borecount-demo:
 - `apps/web/index.html`
 - `apps/web/console.html` (new console entry)
 - `apps/web/src/App.tsx`
+- `apps/web/src/components/LedgerIllustrations.tsx`
 - `apps/web/src/operations.ts`
 - `apps/web/src/styles.css`
 - `apps/web/src/workflows.ts`
@@ -87,9 +88,10 @@ configuration reuses the main config so real metadata substitutions are verified
 
 ## Manual actions and limitations
 
-- Review both local commits, then separately authorize push, GitHub About/topics changes and
-  deployment. Existing hosting/domain/CI configuration was retained.
-- Verify the existing public email channel is still monitored; the contact CTA reuses it.
+- Push and deployment are now authorized. The task was replayed on current main in an isolated
+  release branch, preserving the newer ledger illustrations and adding AI scenario previews.
+  Existing hosting/domain/CI configuration was retained.
+- The user confirmed the existing public contact email is available; the CTA retains it.
 - Publish package descriptions and updated individual npm READMEs in a separately authorized
   release. Changing the root README alone does not update published package READMEs.
 - `/console.html` becomes public only after deployment. Existing root-domain links still lead
