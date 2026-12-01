@@ -38,7 +38,11 @@ export async function runPublicDemoCheck({ baseUrl, mode = 'smoke', expectedRele
     await get('/metrics', {}, 404);
     step = 'landing page';
     const landing = await (await get('/')).text();
-    assert.match(landing, /<div id="root">/);
+    assert.match(landing, /<h1>The open-source credit ledger for AI and API products\.<\/h1>/);
+    assert.match(landing, /href="\/console\.html"/);
+    step = 'demo console';
+    const consolePage = await (await get('/console.html')).text();
+    assert.match(consolePage, /<div id="root">/);
     if (mode === 'smoke') {
       step = 'fresh visitor session';
       const create = async () => {
