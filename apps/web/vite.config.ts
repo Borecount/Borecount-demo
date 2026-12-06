@@ -10,10 +10,17 @@ export default defineConfig(({ mode }) => {
   if (!['http:', 'https:'].includes(publicUrl.protocol)) {
     throw new Error('VITE_PUBLIC_URL must be an HTTP(S) URL');
   }
+  const websiteId = process.env.VITE_UMAMI_WEBSITE_ID || '';
+  if (websiteId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(websiteId)) {
+    throw new Error('VITE_UMAMI_WEBSITE_ID must be a UUID');
+  }
   return {
     envDir,
     define: { 'import.meta.env.VITE_PUBLIC_URL': JSON.stringify(publicUrl.href) },
-    plugins: [react()],
+    plugins: [react(), {
+      name: 'borecount-analytics-config',
+      transformIndexHtml: html => html.replaceAll('__BORECOUNT_UMAMI_WEBSITE_ID__', websiteId),
+    }],
     build: {
       rollupOptions: {
         input: {

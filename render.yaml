@@ -46,5 +46,7 @@ services:
         value: "2"
       - key: REPORT_TENANT_CONCURRENCY_MAX
         value: "1"
+      - key: VITE_UMAMI_WEBSITE_ID
+        sync: false # Public Umami website UUID; optional, build-time only
       - key: VITE_PUBLIC_URL
         value: https://borecount.dev/
