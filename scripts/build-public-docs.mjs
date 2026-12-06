@@ -10,6 +10,8 @@ if (!revision) {
   catch { revision = 'unversioned-local-build'; }
 }
 if (revision !== 'unversioned-local-build' && !/^[a-f0-9]{40}$/.test(revision)) throw new Error('RELEASE_SHA must be a full commit SHA');
+const websiteId = process.env.VITE_UMAMI_WEBSITE_ID || '';
+if (websiteId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(websiteId)) throw new Error('VITE_UMAMI_WEBSITE_ID must be a UUID');
 const out = 'apps/web/public/guides';
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
@@ -20,11 +22,11 @@ await copyFile('openapi/openapi.yaml', `${out}/openapi/openapi.yaml`);
 await copyFile('README.md', `${out}/README.md`);
 await copyFile('ARCHITECTURE.md', `${out}/ARCHITECTURE.md`);
 await writeFile(`${out}/release.json`, JSON.stringify({ revision, packages: version, contract: version, runtime: 'Node.js 22', postgres: '16', simulated: true }, null, 2) + '\n');
-await writeFile(`${out}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Borecount evaluation guides</title>
+await writeFile(`${out}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Borecount evaluation guides</title><script defer src="/analytics.js" data-website-id="${websiteId}"></script>
 <style>body{font:18px/1.6 system-ui;max-width:760px;margin:48px auto;padding:0 24px;background:#f8fafc;color:#172438}a{color:#215dcc}li{margin:12px 0}code{overflow-wrap:anywhere}</style>
-<nav><a href="/console.html">Sandbox &amp; pilot contact</a> · <a href="/docs?demo=1">API documentation</a></nav>
+<nav><a data-analytics-event="demo_open" href="/console.html">Sandbox &amp; pilot contact</a> · <a data-analytics-event="docs_open" href="/docs?demo=1">API documentation</a></nav>
 <h1>Free evaluation and self-hosting guides</h1><p>Simulated test data only. The public sandbox is disposable, has no uptime guarantee, and cannot accept real funds or customer data. Self-hosting guidance is free; pilots require manual agreement.</p>
 <p>Package and API contract version: <strong>${version}</strong><br>Host revision: <code>${revision}</code></p>
 <p>These Markdown guides are copied from this exact host release. They remain accessible without signup or commercial enrollment.</p>
-<ul>${['README', 'ARCHITECTURE', ...docs].map(doc => `<li><a href="${['README', 'ARCHITECTURE'].includes(doc) ? '' : 'docs/'}${doc}.md">${doc.replaceAll('_', ' ')}</a></li>`).join('')}</ul>
-<p><a href="mailto:herman.klushin@gmail.com?subject=Borecount%20pilot%20request">Discuss a manually approved pilot</a></p></html>`);
+<ul>${['README', 'ARCHITECTURE', ...docs].map(doc => `<li><a data-analytics-event="docs_open" href="${['README', 'ARCHITECTURE'].includes(doc) ? '' : 'docs/'}${doc}.md">${doc.replaceAll('_', ' ')}</a></li>`).join('')}</ul>
+<p><a href="mailto:herman.klushin@gmail.com?subject=Borecount%20pilot%20request">Discuss a manually approved pilot</a></p><p><a href="/privacy.html">Privacy</a></p></html>`);
