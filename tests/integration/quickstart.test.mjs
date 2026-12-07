@@ -1,7 +1,7 @@
 // Runs the documented commands against a new Compose project, env file and volume.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { chmod, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:net';
@@ -42,7 +42,15 @@ function command(command, args) {
 const npm = script => command(npmExecutable(), ['run', script]);
 try {
   await npm('setup');
-  const original = await readFile(env.BORECOUNT_ENV_FILE, 'utf8');
+  let original = await readFile(env.BORECOUNT_ENV_FILE, 'utf8');
+  assert.ok(!original.includes('REPLACE_WITH_BASE64URL_32_BYTE_SECRET'));
+  assert.equal((await stat(env.BORECOUNT_ENV_FILE)).mode & 0o777, 0o600);
+  // An existing copy of the example may be world-readable before secret generation.
+  await writeFile(env.BORECOUNT_ENV_FILE, original.replace(/^JWT_SIGNING_KEY=.*$/m, 'JWT_SIGNING_KEY=REPLACE_WITH_BASE64URL_32_BYTE_SECRET'));
+  await chmod(env.BORECOUNT_ENV_FILE, 0o644);
+  await npm('setup');
+  assert.equal((await stat(env.BORECOUNT_ENV_FILE)).mode & 0o777, 0o600, 'Replacing a placeholder makes the existing file private');
+  original = await readFile(env.BORECOUNT_ENV_FILE, 'utf8');
   assert.ok(!original.includes('REPLACE_WITH_BASE64URL_32_BYTE_SECRET'));
   await npm('setup');
   assert.equal(await readFile(env.BORECOUNT_ENV_FILE, 'utf8'), original, 'Repeated setup preserves configuration and credentials');

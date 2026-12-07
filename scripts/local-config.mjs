@@ -10,7 +10,10 @@ export const envFile = () => resolve(process.env.BORECOUNT_ENV_FILE || '.env');
 export async function localConfig() {
   let contents;
   try { contents = await readFile(envFile(), 'utf8'); }
-  catch { throw new Error('Local configuration is missing. Run npm run setup first.'); }
+  catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    throw new Error('Local configuration is missing. Run npm run setup first.');
+  }
   const env = { ...parseEnv(contents), ...process.env };
   const database = new URL(env.DATABASE_URL);
   if (!['postgres:', 'postgresql:'].includes(database.protocol) ||

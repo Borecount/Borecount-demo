@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { chmod, readFile, writeFile } from 'node:fs/promises';
 import { parseEnv } from 'node:util';
 import { envFile, localConfig, npmRun, run } from './local-config.mjs';
 
@@ -15,7 +15,9 @@ catch (error) {
 }
 if (parseEnv(contents).JWT_SIGNING_KEY === 'REPLACE_WITH_BASE64URL_32_BYTE_SECRET') {
   contents = contents.replace(/^JWT_SIGNING_KEY=.*$/m, `JWT_SIGNING_KEY=${randomBytes(32).toString('base64url')}`);
-  await writeFile(path, contents, { mode: 0o600 });
+  // Restrict an existing file before writing the generated secret into it.
+  await chmod(path, 0o600);
+  await writeFile(path, contents);
   console.log('Replaced the example JWT placeholder.');
 }
 const { env } = await localConfig();
