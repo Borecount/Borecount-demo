@@ -21,55 +21,83 @@
 <main>
   <header>
     <a class="brand" href="/"><span class="mark">B</span>Borecount</a>
-    <nav aria-label="Main navigation"><a href="#workflow">Workflow</a><a data-analytics-event="docs_open" href="/guides/index.html">Guides</a><a data-analytics-event="github_click" href="https://github.com/Borecount/Borecount">GitHub</a></nav>
+    <nav class="icon-nav" aria-label="Main navigation">
+      <a data-analytics-event="quickstart_open" href="/quickstart.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 2-7 9h6l-1 7 7-10h-6z"/></svg>Quick Start</a>
+      <a data-analytics-event="docs_open" href="/guides/index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C8 3.5 5 3 2 3v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V3c-3 0-6 .5-8 2Zm0 0v13"/></svg>Guides</a>
+      <a data-analytics-event="github_click" href="https://github.com/Borecount/Borecount"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>GitHub</a>
+    </nav>
   </header>
-  <section class="hero">
-    <p class="eyebrow">OPEN-SOURCE · TYPESCRIPT · POSTGRESQL</p>
+  <section class="hero marketing-hero">
+    <div class="hero-content">
+    <p class="eyebrow hero-tech">
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="5" cy="4" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="15" cy="4" r="2"/><path d="M5 6v8m10-8v2a4 4 0 0 1-4 4H5"/></svg>Open-source</span>
+      <span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="currentColor"/><text x="10" y="13.5" text-anchor="middle" fill="#f2f5f8" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0">TS</text></svg>TypeScript</span>
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="10" cy="4" rx="7" ry="2.5"/><path d="M3 4v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V4M3 10c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>PostgreSQL</span>
+    </p>
     <h1>The open-source credit ledger for AI and API products.</h1>
-    <p class="hero-copy">Reserve credits before execution. Capture actual usage costs. Release unused funds. Keep every balance change auditable.</p>
+    <p class="hero-copy">Set a credit budget before each request. Settle the actual cost afterward and release what’s left.</p>
+    <p class="hero-context">For prepaid AI and API products with per-request spending caps. Your application measures usage and sets prices; Borecount records every credit movement.</p>
     <div class="hero-actions">
       <a class="button-link primary" data-analytics-event="demo_open" href="/console.html">Run the demo</a>
       <a class="button-link secondary" data-analytics-event="github_click" href="https://github.com/Borecount/Borecount">View on GitHub</a>
-      <a class="button-link secondary" data-analytics-event="quickstart_open" href="https://github.com/Borecount/Borecount#try-borecount-self-hosted">Quick Start</a>
+      <a class="button-link secondary" data-analytics-event="quickstart_open" href="/quickstart.html">Quick Start</a>
     </div>
-    <p><code>npm install @borecount/core @borecount/postgres-adapter</code> <button type="button" data-copy-install>Copy install command</button> · <a data-analytics-event="npm_click" href="https://www.npmjs.com/package/@borecount/core">View on npm</a> <span aria-live="polite" data-copy-status></span></p>
     <p class="hero-note">Embeddable TypeScript double-entry ledger with PostgreSQL persistence.</p>
+    </div>
+    <figure class="hero-artwork">
+      <img src="/images/credit-wallet.svg" width="421" height="440" fetchpriority="high" alt="Borecount credit wallet: grant 100 credits, reserve 20, capture 12, release 8. Final available balance: 88 credits." />
+      <figcaption>Simulated credits. No payment or AI call.</figcaption>
+    </figure>
   </section>
   <div class="proof-strip hero-proof">
-    <div><strong>Reserve first</strong><span>Check capacity before execution</span></div>
-    <div><strong>Retry safely</strong><span>Idempotency by stable reference</span></div>
-    <div><strong>Protect balances</strong><span>Transactional concurrency controls</span></div>
-    <div><strong>Trace every change</strong><span>Balanced postings and history</span></div>
+    <div><strong><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="14" height="10" rx="2"/><path d="M6 8V5a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Reserve first</strong><span>Check capacity before execution</span></div>
+    <div><strong><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7a7 7 0 0 0-12-2L2 8m0-5v5h5M3 13a7 7 0 0 0 12 2l3-3m0 5v-5h-5"/></svg>Retry safely</strong><span>Idempotency by stable reference</span></div>
+    <div><strong><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 7 3v5c0 4-4 7-7 8-3-1-7-4-7-8V5z"/><path d="m6.5 10 2.5 2.5 4.5-5"/></svg>Protect balances</strong><span>Transactional concurrency controls</span></div>
+    <div><strong><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10v15H4V3h2m1-1h6v3H7zM7 9h6m-6 4h6"/></svg>Trace every change</strong><span>Balanced postings and history</span></div>
   </div>
-  <section class="flow-guide" id="workflow" aria-labelledby="workflow-title">
-    <div class="section-intro"><p class="eyebrow">AI / API CREDIT WALLET</p><h2 id="workflow-title">Budget before the request. Settle after it.</h2><p>For AI SaaS, API products and developer infrastructure with prepaid balances and per-request spending caps. Your application measures usage and calculates the cost; Borecount records the credit movements.</p></div>
-    <ol class="credit-flow">
-      <li><h3>Grant 100</h3><p>Fund a credit wallet with a balanced issuance posting.</p><span>100 available</span></li>
-      <li><h3>Reserve 20</h3><p>Place a hold before starting an AI request.</p><span>80 available · 20 reserved</span></li>
-      <li><h3>Capture 12</h3><p>Simulate a usage cost of 12 and partially commit the hold.</p><span>88 posted · 8 still reserved</span></li>
-      <li><h3>Release 8</h3><p>Void the unused remainder. For a failed request, void the entire hold.</p><span>88 available · 0 reserved</span></li>
-    </ol>
-    <p class="flow-primer"><strong>grant → reserve → capture → release</strong><span>The API names are credit-grants, holds, commit and void. The demo uses USD/EUR minor units as simulated credits: 100 minor units = 1 demo credit. No real payment or AI call occurs.</span></p>
-    <p><a data-analytics-event="demo_open" href="/console.html">Try the AI/API credit wallet and inspect its ledger history</a></p>
-  </section>
   <section class="capabilities" aria-labelledby="balance-title">
-    <div class="section-intro"><p class="eyebrow">BEYOND A BALANCE COLUMN</p><h2 id="balance-title">Why not build your own balance tables?</h2><p>A mutable balance is easy to start with. Retries, concurrent requests, partial execution and expiring credits add a second problem: proving why that balance is correct.</p><p>Borecount supplies the transactional ledger primitives so your application can focus on its credit policy.</p></div>
+    <div class="section-intro">
+      <p class="eyebrow">THE ENGINEERING BEHIND EVERY BALANCE</p>
+      <h2 id="balance-title">Financial correctness is expensive to build from scratch.</h2>
+      <p>A balance error can become lost revenue, a customer dispute and hours of investigation. Getting the happy path working is only the beginning. The harder work is handling concurrent spending, retries after timeouts, partial execution and corrections without losing the financial history.</p>
+      <p>These are established engineering problems. Double-entry accounting, explicit transactions, idempotency and locking provide the foundations. Making them work together consistently takes careful implementation, failure testing and ongoing maintenance. That investment competes directly with the features your customers are waiting for.</p>
+      <p>Borecount brings these mechanisms together in an open-source TypeScript ledger backed by PostgreSQL. Start with an inspectable accounting foundation and spend your engineering time on the product, pricing and credit policies that make your business different.</p>
+    </div>
     <div class="capability-grid">
-      <article><h3>Idempotency</h3><p>Retry an identical request with its stable reference. Payload conflicts fail explicitly instead of silently posting twice.</p></article>
-      <article><h3>Concurrency protection</h3><p>Transactions, account and grant locking, and overdraft rules protect available capacity. Hosts still handle retryable database failures.</p></article>
-      <article><h3>Credit expiration</h3><p>Track grant lots and allocation lineage. Preview and run due expiration through explicit operations scheduled by your application; reserved capacity remains protected.</p></article>
-      <article><h3>Transaction history</h3><p>Inspect entries, captures and allocations. Reversals add compensating postings while preserving the original financial history.</p></article>
+      <article><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a9 9 0 0 0-15-3L2 8m0-5v5h5M4 16a9 9 0 0 0 15 3l3-3m0 5v-5h-5"/><path d="m8 12 3 3 5-6"/></svg>Idempotency</h3><p class="capability-benefit">Give retries a predictable financial outcome.</p><p>A timeout can leave your application unsure whether a posting committed. Repeat the identical request with the same stable reference and Borecount returns the existing result. A changed payload fails explicitly. Your recovery code can reconcile one operation instead of creating another debit to discover and repair later.</p></article>
+      <article><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6z"/><rect x="8" y="10" width="8" height="7" rx="1.5"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/></svg>Concurrency protection</h3><p class="capability-benefit">Protect the same balance across competing requests.</p><p>Two workers can read the same available funds before either finishes spending them. Borecount uses PostgreSQL transactions, account and grant locking, and configured overdraft rules to keep capacity checks and financial writes together. Your application still owns retries for transient database failures, with a clear transactional boundary to build on.</p></article>
+      <article><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="9"/><path d="M12 8v5l3 2M9 1h6m-3 0v3m7 2 2-2"/></svg>Credit expiration</h3><p class="capability-benefit">Keep expiration consistent with work already reserved.</p><p>Credits with different deadlines need more than a scheduled balance update. Borecount tracks grant lots and their allocation history, with explicit expiration preview and run operations. Reserved capacity remains protected while a request settles. Your application chooses when to run expiration, and the ledger preserves the movements that explain the result.</p></article>
+      <article><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h12v18H5V3h3m0-1h9v4H8zM9 10h7m-7 4h7m-7 4h4"/><path d="M2 7h3m-3 5h3m-3 5h3"/></svg>Transaction history</h3><p class="capability-benefit">Answer why a balance changed, even after a correction.</p><p>Support investigations need the sequence of events behind the number. Inspect balanced entries, hold captures and grant allocations to trace where value moved. Reversals append compensating postings while preserving the original history, so a correction remains explainable to your team and the next developer maintaining the system.</p></article>
     </div>
   </section>
   <section class="panel marketing-boundaries" aria-labelledby="boundaries-title">
-    <p class="eyebrow">A COMPONENT INSIDE YOUR APPLICATION</p><h2 id="boundaries-title">The transactional ledger layer.</h2>
-    <p>Borecount handles accounts, balanced postings, reservations, captures, releases and credit grant history. Your application owns metering, pricing, business spending limits, invoicing, external payments and deployment.</p>
-    <p>It is not a complete billing platform, payment processor, usage metering system, banking infrastructure, managed cloud service or compliance-certified product.</p>
-    <p>Before production, validate your workload, security, database roles, backups and recovery. Packages are pre-1.0; there is no published throughput or high-availability guarantee. <a data-analytics-event="docs_open" href="https://github.com/Borecount/Borecount/blob/main/docs/integration/self-hosted-security.md">Read the deployment security guide</a> and <a data-analytics-event="docs_open" href="https://github.com/Borecount/Borecount/blob/main/docs/product/limitations.md">known limitations</a>.</p>
+    <p class="eyebrow">YOUR PRODUCT. AN INSPECTABLE FINANCIAL CORE.</p>
+    <h2 id="boundaries-title">Keep your pricing. Reuse the accounting foundation.</h2>
+    <p>Embed Borecount inside your TypeScript application and keep the ledger in your PostgreSQL database. Accounts, balanced postings, reservations, captures, releases and credit grant history sit behind documented service contracts. Your team can inspect the source, run the examples and evaluate the behavior before committing to an integration.</p>
+    <p>You retain the decisions that define your business: how usage is measured, what it costs, who can spend, and how customers are billed. Borecount records the resulting financial movements. Metering, invoicing, external payments and deployment remain with your application and chosen providers.</p>
+    <p>That boundary gives you a focused component to evaluate. Start with the <a data-analytics-event="quickstart_open" href="/quickstart.html">local Quick Start</a>, then test your own workload and failure scenarios. Before production, review database roles, security, backups and recovery against the <a data-analytics-event="docs_open" href="https://github.com/Borecount/Borecount/blob/main/docs/integration/self-hosted-security.md">deployment guide</a> and <a data-analytics-event="docs_open" href="https://github.com/Borecount/Borecount/blob/main/docs/product/limitations.md">known limitations</a>. Packages are pre-1.0; no throughput, high-availability or compliance guarantee is established.</p>
   </section>
-  <section class="marketing-section section-intro"><p class="eyebrow">ONE GENERAL-PURPOSE LEDGER</p><h2>More than AI credits.</h2><p>The same double-entry foundation supports internal wallets, marketplace splits, authorization and capture, promotional credits, reward balances and reconciliation. The demo retains Wallet, Marketplace, Authorization &amp; capture, Prepaid credits and Finance guides.</p><p><a data-analytics-event="docs_open" href="https://github.com/Borecount/Borecount/blob/main/docs/product/overview.md">Explore supported use cases</a></p></section>
-  <section class="partner-cta"><div><p class="eyebrow">START WITH A REAL WORKFLOW</p><h2>See where every credit goes.</h2><p>Run a disposable sandbox or embed the packages in your own application. Public demo: simulated test data only, no uptime guarantee.</p></div><div class="hero-actions"><a class="button-link primary" data-analytics-event="demo_open" href="/console.html">Run the demo</a><a class="button-link secondary" href="mailto:herman.klushin@gmail.com?subject=Borecount%20credit%20architecture">Discuss your credit architecture</a></div></section>
-  <footer><a class="brand" href="/"><span class="mark">B</span>Borecount</a><p>Open-source double-entry ledger infrastructure.</p><div><a data-analytics-event="docs_open" href="/guides/index.html">Guides</a><a data-analytics-event="github_click" href="https://github.com/Borecount/Borecount">GitHub</a><a data-analytics-event="docs_open" href="/docs?demo=1">API docs</a><a href="/privacy.html">Privacy</a></div></footer>
+  <section class="marketing-section section-intro">
+    <p class="eyebrow">ONE FOUNDATION FOR RELATED FINANCIAL WORKFLOWS</p>
+    <h2>Build the next balance feature on the same ledger.</h2>
+    <p>Your first use case may be prepaid AI credits. The next may involve an internal wallet, a marketplace split, promotional credits or reward balances. Each introduces its own product policy, with familiar accounting needs underneath: controlled spending, balanced movements and a history that survives corrections.</p>
+    <p>Borecount provides a general-purpose double-entry foundation for those workflows, including authorization and capture and baseline reconciliation. Explore the Wallet, Marketplace, Prepaid credits and Finance guides in the demo to see how the same primitives fit different scenarios. External payments, payouts and provider integrations remain yours to connect.</p>
+    <p><a data-analytics-event="docs_open" href="https://github.com/Borecount/Borecount/blob/main/docs/product/overview.md">Explore the workflows and their boundaries →</a></p>
+  </section>
+  <section class="partner-cta">
+    <div><p class="eyebrow">EVALUATE THE FOUNDATION BEFORE YOU BUILD ON IT</p><h2>Follow a credit through the complete workflow.</h2><p>Open the sandbox, reserve a budget, capture the actual cost and release the remainder. Inspect the entries and retry a request to see the result for yourself. Then run the same library services locally against PostgreSQL and evaluate how they fit your application.</p><p class="availability">Free to explore with simulated credits. The public sandbox is disposable and has no uptime guarantee.</p></div>
+    <div class="hero-actions"><a class="button-link primary" data-analytics-event="demo_open" href="/console.html">Explore the live demo</a><a class="button-link secondary" data-analytics-event="quickstart_open" href="/quickstart.html">Run it locally</a><a class="text-link" href="mailto:herman.klushin@gmail.com?subject=Borecount%20credit%20architecture">Discuss your credit architecture →</a></div>
+  </section>
+  <footer>
+    <a class="brand" href="/"><span class="mark">B</span>Borecount</a>
+    <p>Open-source double-entry ledger infrastructure.</p>
+    <div class="icon-nav">
+      <a data-analytics-event="docs_open" href="/guides/index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C8 3.5 5 3 2 3v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V3c-3 0-6 .5-8 2Zm0 0v13"/></svg>Guides</a>
+      <a data-analytics-event="github_click" href="https://github.com/Borecount/Borecount"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>GitHub</a>
+      <a data-analytics-event="docs_open" href="/docs?demo=1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 5-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg>API docs</a>
+      <a href="/privacy.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 7 3v5c0 4-4 7-7 8-3-1-7-4-7-8V5z"/><rect x="7" y="9" width="6" height="5" rx="1"/><path d="M8 9V7a2 2 0 0 1 4 0v2"/></svg>Privacy</a>
+    </div>
+  </footer>
 </main>
 </body>
 </html>

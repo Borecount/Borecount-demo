@@ -1,48 +1,53 @@
 import { spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+import { npmExecutable } from './migration-history.mjs';
+import { assertPortFree, localConfig, npmRun, waitForHttp } from './local-config.mjs';
 
-const run = (command, args, options = {}) =>
-  new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: 'inherit', ...options });
-    child.once('error', reject);
-    child.once('exit', (code, signal) => {
-      if (code === 0) resolve();
-      else reject(new Error(`${command} ${args.join(' ')} failed (${signal ?? code})`));
-    });
+await npmRun('setup');
+const { env, apiPort, webPort } = await localConfig();
+await assertPortFree(apiPort);
+await assertPortFree(webPort);
+const children = [];
+function start(command, args) {
+  const child = spawn(command, args, { env, stdio: 'inherit', detached: process.platform !== 'win32' });
+  const closed = new Promise(resolve => {
+    child.once('error', () => resolve(1));
+    child.once('exit', code => resolve(code ?? 1));
   });
-
-const waitForApi = async () => {
-  const deadline = Date.now() + 30_000;
-  while (Date.now() < deadline) {
+  children.push({ child, closed });
+  return closed;
+}
+function signalChildren(signal) {
+  for (const { child } of children) {
+    if (child.exitCode !== null || !child.pid) continue;
     try {
-      const response = await fetch('http://127.0.0.1:3000/ready');
-      if (response.ok) return;
-    } catch {
-      // API is still starting.
-    }
-    await new Promise((resolve) => setTimeout(resolve, 250));
+      if (process.platform === 'win32') child.kill(signal);
+      else process.kill(-child.pid, signal);
+    } catch (error) { if (error.code !== 'ESRCH') throw error; }
   }
-  throw new Error('Demo API did not become ready within 30 seconds');
-};
-
-await run('docker', ['compose', 'up', '-d', 'postgres']);
-await run('npm', ['run', 'db:migrate:local']);
-
-const application = spawn('npm', ['run', 'dev:local'], { stdio: 'inherit' });
-const shutdown = (signal) => {
-  if (!application.killed) application.kill(signal);
-};
-process.once('SIGINT', () => shutdown('SIGINT'));
-process.once('SIGTERM', () => shutdown('SIGTERM'));
-
+}
+let interrupted = false;
+const onSignal = () => { interrupted = true; signalChildren('SIGTERM'); };
+process.once('SIGINT', onSignal);
+process.once('SIGTERM', onSignal);
 try {
-  await waitForApi();
-  console.log('\nBorecount demo is ready: http://localhost:5173/console.html\n');
-  const code = await new Promise((resolve, reject) => {
-    application.once('error', reject);
-    application.once('exit', (exitCode) => resolve(exitCode ?? 1));
-  });
-  process.exitCode = code;
-} catch (error) {
-  shutdown('SIGTERM');
-  throw error;
+  const api = start(process.execPath, ['--watch', '--import', 'tsx', 'apps/api/src/index.ts']);
+  const web = start(npmExecutable(), ['run', 'dev', '--workspace', '@borecount/demo-web', '--', '--host', '127.0.0.1', '--port', String(webPort), '--strictPort']);
+  const exited = Promise.race([api, web]);
+  const ready = Promise.all([
+    waitForHttp(`http://127.0.0.1:${apiPort}/ready`, async response => (await response.json()).ok === true),
+    waitForHttp(`http://127.0.0.1:${webPort}/console.html`, async response => (await response.text()).includes('<div id="root">')),
+  ]);
+  await Promise.race([ready, exited.then(() => { throw new Error('A demo process stopped before startup completed. Check the error above.'); })]);
+  console.log(`Borecount demo is ready: http://localhost:${webPort}/console.html`);
+  console.log('In another terminal: npm run first-transaction && npm run credits-demo');
+  console.log('Ctrl+C stops API and web. npm run down also stops PostgreSQL and keeps your data.');
+  const code = await exited;
+  if (!interrupted) process.exitCode = code || 1;
+} finally {
+  signalChildren('SIGTERM');
+  await Promise.race([Promise.all(children.map(item => item.closed)), delay(5000, undefined, { ref: false })]);
+  signalChildren('SIGKILL');
+  process.removeListener('SIGINT', onSignal);
+  process.removeListener('SIGTERM', onSignal);
 }
