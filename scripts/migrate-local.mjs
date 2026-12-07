@@ -3,6 +3,9 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import postgres from 'postgres';
 import { migrationHistoryMatches, npmExecutable } from './migration-history.mjs';
+import { localConfig } from './local-config.mjs';
+
+Object.assign(process.env, (await localConfig()).env);
 
 const databaseUrl = process.env.DATABASE_URL;
 if (databaseUrl === undefined || databaseUrl.length === 0) {

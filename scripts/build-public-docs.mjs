@@ -15,7 +15,7 @@ if (websiteId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
 const out = 'apps/web/public/guides';
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-const docs = ['CONSOLE', 'INTEGRATION', 'SCENARIOS', 'OPERATIONS', 'PUBLIC_DEMO', 'HOSTED_DEMO', 'SALES_WALKTHROUGH'];
+const docs = ['QUICKSTART', 'CONSOLE', 'INTEGRATION', 'SCENARIOS', 'OPERATIONS', 'PUBLIC_DEMO', 'HOSTED_DEMO', 'SALES_WALKTHROUGH'];
 await cp('docs', `${out}/docs`, { recursive: true });
 await mkdir(`${out}/openapi`, { recursive: true });
 await copyFile('openapi/openapi.yaml', `${out}/openapi/openapi.yaml`);

@@ -1,4 +1,31 @@
 :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f2f5f8; font-synthesis: none; scroll-behavior: smooth; }
+/* Standalone installation guide; leave the marketing hero free of command snippets. */
+.quickstart-intro { display: grid; grid-template-columns: 1.8fr 1fr; gap: 72px; align-items: center; padding: 72px 0 64px; }
+.quickstart-intro h1 { margin: 18px 0 24px; font: 500 clamp(38px, 5vw, 66px)/1.06 Georgia, serif; letter-spacing: -.045em; }
+.quickstart-requirements { border-left: 1px solid #dce2e8; padding-left: 32px; }
+.quickstart-requirements > p { display: grid; gap: 4px; margin: 20px 0; }
+.quickstart-requirements span { color: #667386; font-size: 13px; }
+.quickstart-steps { list-style: none; margin: 0; padding: 0; }
+.quickstart-steps > li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; padding: 40px 0; border-top: 1px solid #dce2e8; }
+.quickstart-number { font: 700 11px ui-monospace, monospace; letter-spacing: .08em; color: #667386; }
+.quickstart-step-copy h2, .quickstart-next h2 { font: 500 32px/1.1 Georgia, serif; letter-spacing: -.03em; margin: 16px 0; }
+.quickstart-step-copy p, .quickstart-next p, .quickstart-footnote { color: #607084; font-size: 14px; line-height: 1.7; }
+.quickstart a:not(.brand):not(.button-link) { color: #31516e; }
+.quickstart-terminal { min-width: 0; }
+.quickstart-terminal > span { display: block; font-size: 11px; color: #667386; margin-bottom: 12px; }
+.quickstart pre code { color: inherit; font: inherit; overflow-wrap: normal; }
+.quickstart pre { line-height: 1.9; padding: 22px 24px; }
+.quickstart-terminal > p { font-size: 12px; line-height: 1.7; color: #607084; }
+.quickstart-terminal .quickstart-result { color: #267348; }
+.quickstart-table-wrap { overflow-x: auto; margin-top: 16px; }
+.quickstart table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: right; }
+.quickstart caption { text-align: left; color: #667386; padding-bottom: 12px; }
+.quickstart th, .quickstart td { padding: 10px 12px; border-bottom: 1px solid #dce2e8; white-space: nowrap; }
+.quickstart th:first-child, .quickstart td:first-child { text-align: left; }
+.quickstart-next { display: grid; grid-template-columns: 1.2fr 1fr; gap: 72px; padding: 40px; margin: 28px 0; background: #e9eff3; border-radius: 18px; }
+.quickstart-next h3 { margin-top: 0; }
+.quickstart-footnote { font-size: 12px; }
+@media (max-width: 760px) { .quickstart-intro, .quickstart-steps > li, .quickstart-next { grid-template-columns: 1fr; gap: 24px; } .quickstart-intro { padding: 44px 0; } .quickstart-requirements { border-left: 0; border-top: 1px solid #dce2e8; padding: 12px 0 0; } .quickstart-next { padding: 24px; } }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
 button, input, select { font: inherit; }
@@ -348,6 +375,8 @@ main { width: min(1440px, calc(100% - 72px)); }
 .example-balances span[aria-hidden] { padding: 0 8px; color: #8a9c90; }
 .example-note { margin: 0; padding: 14px 28px; border-top: 1px solid #e4ebe7; color: #738277; font-size: 11px; line-height: 1.6; }
 .hero-proof strong { color: #294a3a; }
+.marketing .hero-proof strong { display: flex; align-items: center; gap: 8px; }
+.marketing .hero-proof strong svg { flex: none; width: 18px; height: 18px; }
 .hero-proof div { gap: 8px; align-content: start; }
 .hero-proof .proof-metric { display: block; margin-bottom: 8px; color: #294a3a; font: 400 clamp(36px, 3.5vw, 48px)/1.1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.07em; }
 .hero-proof div > span:last-child { line-height: 1.5; }
@@ -402,6 +431,9 @@ main { width: min(1440px, calc(100% - 72px)); }
 
 /* Static marketing pages share the console's established palette and typography. */
 .marketing header nav { flex-wrap: wrap; justify-content: flex-end; }
+.icon-nav a { display: inline-flex; align-items: center; gap: 6px; }
+.icon-nav svg { display: block; flex: none; width: 15px; height: 15px; }
+footer .icon-nav { flex-wrap: wrap; }
 .marketing p, .marketing li { line-height: 1.65; }
 .marketing a { text-underline-offset: 3px; }
 .marketing .hero h1 { font-size: clamp(44px, 6.7vw, 100px); }
@@ -412,8 +444,14 @@ main { width: min(1440px, calc(100% - 72px)); }
 .credit-flow span { font-size: 14px; color: #32644d; }
 .marketing .capabilities { gap: 48px; }
 .marketing .capability-grid article { min-height: 0; }
-.marketing .capability-grid h3 { margin: 0 0 14px; }
+.marketing .capability-grid h3 { margin: 0 0 14px; display: flex; align-items: center; gap: 12px; }
+.marketing .capability-grid h3 svg { width: 24px; height: 24px; flex: none; color: #31516e; }
 .marketing .capability-grid p, .marketing .panel p { font-size: 16px; }
+.marketing .capabilities .section-intro > p:not(.eyebrow), .marketing-section > p:not(.eyebrow) { color: #607084; font-size: 16px; line-height: 1.75; }
+.marketing .capability-grid .capability-benefit { margin-bottom: 12px; color: #31516e; font-size: 15px; font-weight: 650; line-height: 1.5; }
+.marketing-boundaries h2 { margin: 12px 0 20px; font: 500 clamp(28px, 3.2vw, 40px)/1.12 Georgia, serif; letter-spacing: -.03em; }
+.marketing .partner-cta .hero-actions { display: grid; }
+.marketing .partner-cta .text-link { padding: 8px 0; }
 .marketing-section { padding: 56px 0; max-width: 900px; }
 .marketing .hero-note, .marketing nav a, .marketing footer a { font-size: 14px; }
 .marketing .partner-cta .secondary { color: #fff; border-color: #8396ab; }
@@ -424,6 +462,22 @@ main { width: min(1440px, calc(100% - 72px)); }
 @media (max-width: 520px) { .credit-flow { grid-template-columns: 1fr; } .marketing header { height: auto; min-height: 76px; gap: 16px; } .marketing header nav { gap: 8px 12px; } .marketing .capability-grid { grid-template-columns: 1fr; } .marketing .partner-cta { padding: 24px; } }
 
 .marketing .hero { display: block; }
+.marketing .marketing-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 4vw, 64px); align-items: center; padding-top: 40px; }
+.marketing-hero .hero-content { min-width: 0; }
+.hero-tech { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.hero-tech > span { display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; }
+.hero-tech svg { display: block; flex: none; width: 16px; height: 16px; }
+.marketing-hero .hero-copy { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #344456; }
+.marketing-hero .hero-context { max-width: 58ch; margin: 18px 0 0; color: #667386; font-size: 15px; line-height: 1.7; }
+.marketing .marketing-hero h1 { font-size: clamp(44px, 4.5vw, 68px); }
+.marketing-hero .hero-artwork { margin: 0; min-width: 0; width: 100%; max-width: 440px; justify-self: center; }
+.hero-artwork img { display: block; width: 100%; height: auto; border: 1px solid #dfe5eb; border-radius: 23px; box-shadow: 0 22px 48px rgba(22, 43, 64, .09); }
+.hero-artwork figcaption { margin-top: 16px; text-align: center; color: #7b8999; font-size: 12px; line-height: 1.5; }
+@media (max-width: 1000px) {
+  .marketing .marketing-hero { grid-template-columns: 1fr; gap: 32px; }
+  .marketing .marketing-hero h1 { max-width: 850px; font-size: clamp(44px, 7.6vw, 72px); }
+  .marketing-hero .hero-artwork { max-width: 440px; }
+}
 
 /* Give the console introduction equal weight beside its credit workflow example. */
 .console-intro.hero h1 { margin-bottom: 36px; }

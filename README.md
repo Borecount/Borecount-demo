@@ -75,79 +75,36 @@ The wider product guarantees and package boundaries are maintained in the upstre
 
 ## 10–15 minute quickstart
 
-### Prerequisites
-
-- Node.js 22 and npm 10+
-- Docker Engine with Docker Compose v2
-- `curl`, `openssl`, and a POSIX shell (`bash` or `zsh`)
-
-Commands below assume the repository root and use `http://localhost:3000`.
-
-### 1. Install and configure
+Use Node.js 22, npm 10+, Git and a running Docker engine with Compose v2.
 
 ```sh
+git clone https://github.com/Borecount/Borecount-demo.git
+cd Borecount-demo
 npm ci
-cp .env.example .env
-JWT_SIGNING_KEY="$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=\n')"
-sed -i.bak "s|REPLACE_WITH_BASE64URL_32_BYTE_SECRET|$JWT_SIGNING_KEY|" .env
-rm .env.bak
-```
-
-Node does **not** read `.env` automatically, and Node forbids `--env-file` inside `NODE_OPTIONS`. The `*:local` npm scripts below pass `--env-file=.env` directly to Node. Do not use `source .env`: secrets or values containing shell metacharacters need not be valid shell syntax.
-
-### One-command demo
-
-After the initial install and `.env` setup above, start PostgreSQL, apply migrations, start API and web with:
-
-```sh
+npm run setup
 npm run demo
 ```
 
-When `Borecount demo is ready` appears, open `http://localhost:5173/console.html`. Stop API and web with `Ctrl+C`; PostgreSQL remains available for the next run.
+Setup creates `.env` and a private JWT secret, waits for PostgreSQL, and applies
+migrations. Repeating setup preserves your configuration and data. Wait for
+`Borecount demo is ready`, then open `http://localhost:5173/console.html`.
 
-The steps below describe the same setup individually for readers learning how the backend is composed.
-
-### 2. Start PostgreSQL and migrate
-
-Version 0.8.0 uses the squashed Borecount migration history. If upgrading an existing disposable local demo, recreate its database before running the steps below. With the default Docker Compose setup, `docker compose down -v` deletes the demo's PostgreSQL volume and all data in it.
+In another terminal, from the same directory:
 
 ```sh
-docker compose up -d postgres
-docker compose exec postgres pg_isready -U luxledger -d luxledger
-npm run db:migrate:local
+npm run first-transaction
+npm run credits-demo
 ```
 
-Expected readiness output ends with `accepting connections`; migration output ends successfully with `migrations applied successfully` (or reports that there is nothing left to migrate).
+The first command posts $10 and verifies retry idempotency, two entries and a
+balanced trial balance. The second verifies grant 100 → reserve 20 → capture 12 →
+release 8 and prints posted/reserved/available balances. Both use the published
+TypeScript packages directly and create their own fresh local tenant on each run;
+they work after setup even without the web app.
 
-### 3. Start and probe the API
-
-```sh
-npm run dev:local
-```
-
-In a second shell:
-
-```sh
-export BASE_URL=http://localhost:3000
-curl -i "$BASE_URL/health"
-curl -i "$BASE_URL/ready"
-```
-
-Both return `HTTP/1.1 200 OK` and:
-
-```json
-{"ok":true}
-```
-
-`/health` proves the process is serving. `/ready` also runs `select 1` against PostgreSQL and returns `503` with `{"error":"NOT_READY","message":"Service not ready"}` when the database is unavailable.
-
-### 4. Open the console
-
-Open `http://localhost:5173/console.html`. The first visit provisions a private sandbox: Alice starts with 100.00 USD and Bob with zero; Eva starts with 175.00 EUR and Leo with zero.
-
-Choose REST API or Library, then use any of the guided scenarios or the Accounts, Transactions, Holds, Credits, Reconciliation, and Reports sections. REST API mode exposes editable canonical JSON and an HTTP request journal. Library mode shows native method calls with arguments, example code, and results. Switching modes keeps the current sandbox and its data. **New sandbox** provisions a new tenant and revokes only the previous session's credential.
-
-Each browser session provisions a private SERVICE-only tenant and its opening data. The host exposes no shared demo state or database reset endpoint. The Library bridge exposes only its allowlisted service methods.
+Press Ctrl+C to stop the app, then `npm run down` to stop PostgreSQL while keeping
+data. See the [complete Quick Start](docs/QUICKSTART.md) for expected output,
+configuration, library example locations and troubleshooting.
 
 ## Automated verification
 
