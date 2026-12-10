@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f2f5f8"/>
+  <rect x="56" y="52" width="52" height="52" rx="12" fill="#162b40"/>
+  <text x="82" y="89" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="white">B</text>
+  <text x="124" y="89" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#162b40">Borecount</text>
+  <text x="58" y="202" font-family="Georgia,serif" font-size="59" fill="#162b40">Credits for AI</text>
+  <text x="58" y="271" font-family="Georgia,serif" font-size="59" fill="#162b40">and API products.</text>
+  <text x="60" y="338" font-family="Arial,sans-serif" font-size="24" fill="#5c6878">Reserve before execution.</text>
+  <text x="60" y="376" font-family="Arial,sans-serif" font-size="24" fill="#5c6878">Capture usage. Release the rest.</text>
+  <text x="60" y="495" font-family="Arial,sans-serif" font-size="21" fill="#31516e">Open source · TypeScript · PostgreSQL</text>
+  <text x="60" y="561" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#162b40">borecount.dev</text>
+  <rect x="695" y="92" width="445" height="450" rx="24" fill="white" stroke="#d7dee6"/>
+  <text x="727" y="145" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#5c6878">AI / API CREDIT WALLET</text>
+  <text x="727" y="192" font-family="Georgia,serif" font-size="31" fill="#162b40">100 credits granted</text>
+  <g stroke="#d7dee6"><path d="M727 218h381M727 291h381M727 364h381"/></g>
+  <g font-family="Arial,sans-serif" font-size="26" fill="#162b40">
+    <text x="727" y="264">Reserve</text><text x="1108" y="264" text-anchor="end">20</text>
+    <text x="727" y="337">Capture</text><text x="1108" y="337" text-anchor="end">12</text>
+    <text x="727" y="410">Release</text><text x="1108" y="410" text-anchor="end">8</text>
+  </g>
+  <rect x="727" y="441" width="381" height="71" rx="12" fill="#dcfce7"/>
+  <text x="746" y="469" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#166534">FINAL AVAILABLE</text>
+  <text x="1089" y="494" text-anchor="end" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#166534">88 credits</text>
+</svg>

@@ -39,6 +39,22 @@ try {
       const before = calls;
       assert.equal((await fetch('http://127.0.0.1:10000/metrics')).status, 404);
       assert.equal(calls, before, 'Public metrics must not reach the API');
+      for (const path of ['/', '/quickstart.html', '/console.html', '/guides/', '/guides/index.html', '/privacy.html', '/favicon.svg', '/images/social-card.png']) {
+        assert.equal((await fetch(`http://127.0.0.1:10000${path}`)).status, 200, path);
+      }
+      const robots = await fetch('http://127.0.0.1:10000/robots.txt');
+      assert.equal(robots.status, 200);
+      assert.match(robots.headers.get('content-type'), /text\/plain/);
+      assert.match(await robots.text(), /Sitemap: https:\/\/borecount.dev\/sitemap.xml/);
+      const sitemap = await fetch('http://127.0.0.1:10000/sitemap.xml');
+      assert.equal(sitemap.status, 200);
+      assert.match(sitemap.headers.get('content-type'), /(?:application|text)\/xml/);
+      const xml = await sitemap.text();
+      assert.match(xml, /<loc>https:\/\/borecount.dev\/guides\/index.html<\/loc>/);
+      assert.doesNotMatch(xml, /console\.html/);
+      for (const path of ['/missing-page', '/missing.xml', '/guides/missing.md', '/images/missing.png']) {
+        assert.equal((await fetch(`http://127.0.0.1:10000${path}`)).status, 404, path);
+      }
     } finally { nginx.kill('SIGTERM'); await closed; }
   }
   const invalid = spawnSync(process.execPath, ['--import', 'tsx', 'deploy/render-configure.mjs'], {
