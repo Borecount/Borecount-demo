@@ -62,7 +62,10 @@ Description: **Reserve credits before execution, capture actual usage costs and 
 funds. Embeddable TypeScript double-entry ledger with PostgreSQL persistence.**
 
 The static homepage includes canonical URL, Open Graph title/description/type/URL and Twitter
-summary metadata. `VITE_PUBLIC_URL` retains the existing deployment convention and defaults to
+large-image metadata with a shared 1200×630 PNG preview. Public HTML pages use an SVG favicon;
+the Quick Start and guide index also have page-specific metadata. Builds generate `robots.txt`
+and a sitemap containing the homepage, Quick Start and guide index.
+`VITE_PUBLIC_URL` retains the existing deployment convention and defaults to
 `https://borecount.dev/`. The console is `noindex,follow`. No structured data was previously used;
 none was added, avoiding unsupported ratings, offers or service claims.
 
@@ -76,4 +79,5 @@ none was added, avoiding unsupported ratings, offers or service claims.
 - Existing Render supervision stops all processes when a child exits. Static content tolerates
   API/database request failures while nginx remains up, but not a full service/container outage.
 - Future articles can use `apps/web/public/articles/<slug>/index.html`, with page-specific SEO
-  metadata. Add a sitemap when introducing articles. No new frontend or hosting is needed.
+  metadata. Add their canonical URLs to the sitemap in `apps/web/vite.config.ts`.
+  No new frontend or hosting is needed.

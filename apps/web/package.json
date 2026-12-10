@@ -8,8 +8,8 @@
     "dev:test": "vite --config vite.test.config.ts",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit --pretty false",
-    "predev": "node ../../scripts/build-public-docs.mjs",
-    "predev:test": "node ../../scripts/build-public-docs.mjs",
+    "predev": "node ../../scripts/build-public-docs.mjs development",
+    "predev:test": "node ../../scripts/build-public-docs.mjs test",
     "prebuild": "node ../../scripts/build-public-docs.mjs"
   },
   "dependencies": {

@@ -56,7 +56,9 @@ and the [operations guide](docs/OPERATIONS.md).
 
 The marketing site lives in this repository at `apps/web/index.html`; the interactive React
 console starts at `apps/web/console.html`. Vite builds both into the existing static output.
-The marketing page has no JavaScript or backend requests and works with JavaScript disabled.
+The marketing page works with JavaScript disabled and makes no ledger API requests.
+Optional analytics uses JavaScript and sends limited events only after explicit consent;
+see [analytics configuration and privacy](docs/ANALYTICS.md).
 It remains readable during an API/database outage while the web server is serving. A full Render
 service/container outage still takes both offline: the existing supervisor and deployment remain
 unchanged. Guides are copied into static build output as before.
@@ -64,7 +66,12 @@ unchanged. Guides are copied into static build output as before.
 Future SEO articles can be added as standalone HTML in `apps/web/public/articles/<slug>/index.html`,
 linked from the homepage/guides, with their own title, description, canonical URL and Open Graph
 metadata. Vite copies them verbatim; no router, new frontend or server rendering is required.
-Use absolute canonical URLs and include any new page in a sitemap when introducing one.
+Use absolute canonical URLs and add new indexable pages to the sitemap generated in
+`apps/web/vite.config.ts`. Builds generate `robots.txt` and `sitemap.xml` from
+`VITE_PUBLIC_URL` (default: `https://borecount.dev/`). The sitemap includes the homepage,
+Quick Start and guide index; the console retains `noindex,follow` and remains crawlable.
+Unknown static paths return HTTP 404 in both nginx deployments.
+Page previews use `apps/web/public/images/social-card.png`; its editable SVG source is adjacent.
 The homepage currently uses standard metadata; no structured data was previously used.
 
 Use the global **REST API / Library** switch to explore the same sandbox through either the public HTTP contract or direct library services. REST API mode sends actual `/v1/*` requests using the released OpenAPI payloads and responses. Library mode invokes allowlisted services on the demo server and shows method, arguments, example code, and result; JSON boundary values represent `bigint` and `Date` as strings. Both modes use the same isolated tenant, USD/EUR ledgers, and opening balances. The **API docs** link opens locally served Swagger UI with authenticated **Try it out** in a separate tab.
