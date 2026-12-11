@@ -1,0 +1,45 @@
+/* Keep the installation guide independent of marketing and console typography. */
+.quickstart { background: #f8fafb; color: #172033; }
+.quickstart main { max-width: 1040px; }
+.quickstart h1, .quickstart h2 { font-family: inherit; letter-spacing: -.025em; color: #172033; }
+.quickstart h1 { margin: 12px 0 20px; font-size: clamp(32px, 4vw, 46px); font-weight: 650; line-height: 1.15; }
+.quickstart h2 { margin: 0 0 14px; font-size: 23px; font-weight: 650; line-height: 1.3; }
+.quickstart p { margin: 0 0 16px; max-width: 66ch; color: #526174; font-size: 16px; line-height: 1.7; }
+.quickstart a:not(.brand) { color: #31516e; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.quickstart a:focus-visible { outline: 2px solid #31516e; outline-offset: 4px; }
+.quickstart code { color: inherit; font: .9em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.quickstart-intro { padding: 64px 0 40px; }
+.quickstart .quickstart-label { margin: 0; font-size: 14px; font-weight: 600; }
+.quickstart-intro > p:not(.quickstart-label) { font-size: 18px; }
+.quickstart-requirements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.quickstart-requirements p { margin: 0; display: grid; gap: 4px; font-size: 14px; }
+.quickstart-requirements strong { color: #172033; font-weight: 600; }
+.quickstart-steps { list-style: none; margin: 0; padding: 0; }
+.quickstart-steps > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; padding: 36px 0; border-top: 1px solid #dce2e8; }
+.quickstart-step-copy { position: relative; padding-left: 40px; }
+.quickstart-number { position: absolute; top: 4px; left: 0; color: #69788b; font-size: 14px; font-weight: 600; }
+.quickstart-terminal { min-width: 0; }
+.quickstart-terminal > span { display: block; margin: 0 0 10px; color: #526174; font-size: 13px; }
+.quickstart pre { margin: 0 0 16px; padding: 18px 20px; border: 1px solid #dce2e8; border-radius: 6px; background: #eef2f5; color: #172033; font: 14px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.quickstart pre code { color: inherit; font: inherit; overflow-wrap: normal; }
+.quickstart-terminal > p { font-size: 14px; }
+.quickstart-table-wrap { overflow-x: auto; }
+.quickstart table { width: 100%; border-collapse: collapse; font-family: inherit; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+.quickstart caption { text-align: left; color: #526174; font-size: 13px; padding-bottom: 10px; }
+.quickstart th, .quickstart td { padding: 10px 8px; border-bottom: 1px solid #dce2e8; font: inherit; letter-spacing: normal; text-align: inherit; white-space: nowrap; }
+.quickstart th { color: #526174; background: transparent; font-weight: 600; }
+.quickstart th:first-child, .quickstart td:first-child { text-align: left; padding-left: 0; }
+.quickstart-resources, .quickstart-contact { border-top: 1px solid #dce2e8; padding: 36px 0 20px 40px; }
+.quickstart-resources ul { list-style: none; padding: 0; margin: 0 0 20px; }
+.quickstart-resources li { margin: 8px 0; font-size: 16px; }
+.quickstart footer p { margin: 0; font-size: 13px; }
+@media (max-width: 760px) {
+  .quickstart-intro { padding: 40px 0 32px; }
+  .quickstart-requirements { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+  .quickstart-steps > li { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+  .quickstart-step-copy { padding-left: 36px; }
+  .quickstart-resources, .quickstart-contact { padding: 28px 0 12px; }
+  .quickstart h2 { font-size: 22px; }
+  .quickstart pre { padding: 16px; font-size: 13px; }
+  .quickstart table { font-size: 13px; }
+}
