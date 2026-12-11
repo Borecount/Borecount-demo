@@ -1,31 +1,4 @@
 :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f2f5f8; font-synthesis: none; scroll-behavior: smooth; }
-/* Standalone installation guide; leave the marketing hero free of command snippets. */
-.quickstart-intro { display: grid; grid-template-columns: 1.8fr 1fr; gap: 72px; align-items: center; padding: 72px 0 64px; }
-.quickstart-intro h1 { margin: 18px 0 24px; font: 500 clamp(38px, 5vw, 66px)/1.06 Georgia, serif; letter-spacing: -.045em; }
-.quickstart-requirements { border-left: 1px solid #dce2e8; padding-left: 32px; }
-.quickstart-requirements > p { display: grid; gap: 4px; margin: 20px 0; }
-.quickstart-requirements span { color: #667386; font-size: 13px; }
-.quickstart-steps { list-style: none; margin: 0; padding: 0; }
-.quickstart-steps > li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; padding: 40px 0; border-top: 1px solid #dce2e8; }
-.quickstart-number { font: 700 11px ui-monospace, monospace; letter-spacing: .08em; color: #667386; }
-.quickstart-step-copy h2, .quickstart-next h2 { font: 500 32px/1.1 Georgia, serif; letter-spacing: -.03em; margin: 16px 0; }
-.quickstart-step-copy p, .quickstart-next p, .quickstart-footnote { color: #607084; font-size: 14px; line-height: 1.7; }
-.quickstart a:not(.brand):not(.button-link) { color: #31516e; }
-.quickstart-terminal { min-width: 0; }
-.quickstart-terminal > span { display: block; font-size: 11px; color: #667386; margin-bottom: 12px; }
-.quickstart pre code { color: inherit; font: inherit; overflow-wrap: normal; }
-.quickstart pre { line-height: 1.9; padding: 22px 24px; }
-.quickstart-terminal > p { font-size: 12px; line-height: 1.7; color: #607084; }
-.quickstart-terminal .quickstart-result { color: #267348; }
-.quickstart-table-wrap { overflow-x: auto; margin-top: 16px; }
-.quickstart table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: right; }
-.quickstart caption { text-align: left; color: #667386; padding-bottom: 12px; }
-.quickstart th, .quickstart td { padding: 10px 12px; border-bottom: 1px solid #dce2e8; white-space: nowrap; }
-.quickstart th:first-child, .quickstart td:first-child { text-align: left; }
-.quickstart-next { display: grid; grid-template-columns: 1.2fr 1fr; gap: 72px; padding: 40px; margin: 28px 0; background: #e9eff3; border-radius: 18px; }
-.quickstart-next h3 { margin-top: 0; }
-.quickstart-footnote { font-size: 12px; }
-@media (max-width: 760px) { .quickstart-intro, .quickstart-steps > li, .quickstart-next { grid-template-columns: 1fr; gap: 24px; } .quickstart-intro { padding: 44px 0; } .quickstart-requirements { border-left: 0; border-top: 1px solid #dce2e8; padding: 12px 0 0; } .quickstart-next { padding: 24px; } }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
 button, input, select { font: inherit; }

@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="%VITE_PUBLIC_URL%images/social-card.png" />
   <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/quickstart.css" />
   <script defer src="/analytics.js" data-website-id="__BORECOUNT_UMAMI_WEBSITE_ID__"></script>
 </head>
 <body class="marketing quickstart">
@@ -26,23 +27,38 @@
     <nav aria-label="Main navigation"><a href="/">Overview</a><a data-analytics-event="docs_open" href="/guides/index.html">Guides</a><a data-analytics-event="github_click" href="https://github.com/Borecount/Borecount-demo">GitHub</a></nav>
   </header>
   <section class="quickstart-intro">
-    <div><p class="eyebrow">QUICK START</p><h1>Your first transaction.<br>A ledger you can inspect.</h1><p class="hero-copy">Run the reference app locally. Post a balanced transaction, retry it safely, then follow a credit from grant to release.</p></div>
-    <aside class="quickstart-requirements"><p class="eyebrow">BEFORE YOU BEGIN</p><p><strong>Node.js 22</strong><span>with npm 10 or later</span></p><p><strong>Docker running</strong><span>with Compose v2 and support for <code>up --wait</code></span></p><p><strong>A terminal</strong><span>macOS or Linux, Git and internet access</span></p></aside>
+    <p class="quickstart-label">Quick Start · 10–15 minutes</p>
+    <h1>Run Borecount locally</h1>
+    <p>Start the demo, post your first transaction, and follow a credit reservation through capture and release.</p>
+    <aside class="quickstart-requirements" aria-label="Requirements">
+      <p><strong>Node.js 22</strong><span>npm 10 or later</span></p>
+      <p><strong>Docker running</strong><span>Compose v2 with <code>up --wait</code></span></p>
+      <p><strong>macOS or Linux</strong><span>Git and internet access</span></p>
+    </aside>
   </section>
   <ol class="quickstart-steps">
-    <li><div class="quickstart-step-copy"><span class="quickstart-number">01 / SET UP</span><h2>Get the starter.</h2><p>Setup generates your local secret, starts PostgreSQL 16 and applies migrations. Run it again whenever you need; it keeps your configuration and data.</p></div><div class="quickstart-terminal"><span>Terminal</span><pre><code>git clone https://github.com/Borecount/Borecount-demo.git
+    <li><div class="quickstart-step-copy"><span class="quickstart-number">01</span><h2>Install and set up</h2><p>Clone the demo and install its dependencies. Setup starts PostgreSQL 16, creates your local configuration, and applies the database migrations.</p></div><div class="quickstart-terminal"><span>In your terminal</span><pre><code>git clone https://github.com/Borecount/Borecount-demo.git
 cd Borecount-demo
 npm ci
 npm run setup</code></pre></div></li>
-    <li><div class="quickstart-step-copy"><span class="quickstart-number">02 / EXPLORE</span><h2>Start the app.</h2><p>Wait for “Borecount demo is ready”, then open the local console. Your browser gets its own sandbox with accounts ready to use.</p><a class="quickstart-local-link" href="http://localhost:5173/console.html">localhost:5173/console.html ↗</a></div><div class="quickstart-terminal"><span>Keep this terminal open</span><pre><code>npm run demo</code></pre><p>Explore the same ledger through REST API or Library mode.</p></div></li>
-    <li><div class="quickstart-step-copy"><span class="quickstart-number">03 / VERIFY</span><h2>Make the first posting.</h2><p>In a second terminal, record $10 and retry the identical request. The script checks that no duplicate appears and debits equal credits.</p></div><div class="quickstart-terminal"><span>Second terminal · same directory</span><pre><code>npm run first-transaction</code></pre><p class="quickstart-result">$10.00 posted · 2 entries · no duplicate</p></div></li>
-    <li><div class="quickstart-step-copy"><span class="quickstart-number">04 / RESERVE &amp; SETTLE</span><h2>Follow the credits.</h2><p>Grant 100, reserve 20, capture 12 and release the unused 8. The script checks every balance and prints the result.</p></div><div class="quickstart-terminal"><span>Second terminal</span><pre><code>npm run credits-demo</code></pre><div class="quickstart-table-wrap"><table><caption>Expected balances in demo credits</caption><thead><tr><th>Step</th><th>Posted</th><th>Reserved</th><th>Available</th></tr></thead><tbody><tr><td>Grant</td><td>100</td><td>0</td><td>100</td></tr><tr><td>Reserve</td><td>100</td><td>20</td><td>80</td></tr><tr><td>Capture</td><td>88</td><td>8</td><td>80</td></tr><tr><td>Release</td><td>88</td><td>0</td><td>88</td></tr></tbody></table></div></div></li>
+    <li><div class="quickstart-step-copy"><span class="quickstart-number">02</span><h2>Open the local demo</h2><p>Run the app and wait for “Borecount demo is ready”. Open the console to explore a browser sandbox through REST API or Library mode.</p><a href="http://localhost:5173/console.html">Open localhost:5173/console.html →</a></div><div class="quickstart-terminal"><span>Keep this terminal open</span><pre><code>npm run demo</code></pre></div></li>
+    <li><div class="quickstart-step-copy"><span class="quickstart-number">03</span><h2>Post your first transaction</h2><p>Open a second terminal in the demo directory. This example posts $10, retries the same request, and checks that debits equal credits without creating a duplicate.</p></div><div class="quickstart-terminal"><span>Second terminal · Borecount-demo directory</span><pre><code>npm run first-transaction</code></pre><p>Expected result: $10.00 posted as two balanced entries. The retry returns the original transaction.</p></div></li>
+    <li><div class="quickstart-step-copy"><span class="quickstart-number">04</span><h2>Reserve and settle credits</h2><p>Run the credit wallet example in the same terminal. It grants 100 credits, reserves 20, captures 12, and releases the unused 8. The final available balance is 88 credits.</p><p>Both command-line examples run directly against the local database using the TypeScript packages. Each run creates a separate tenant; their balances do not appear in the browser sandbox.</p></div><div class="quickstart-terminal"><span>Second terminal · Borecount-demo directory</span><pre><code>npm run credits-demo</code></pre><div class="quickstart-table-wrap"><table><caption>Expected balances in demo credits</caption><thead><tr><th scope="col">Step</th><th scope="col">Posted</th><th scope="col">Reserved</th><th scope="col">Available</th></tr></thead><tbody><tr><td>Grant</td><td>100</td><td>0</td><td>100</td></tr><tr><td>Reserve</td><td>100</td><td>20</td><td>80</td></tr><tr><td>Capture</td><td>88</td><td>8</td><td>80</td></tr><tr><td>Release</td><td>88</td><td>0</td><td>88</td></tr></tbody></table></div></div></li>
+    <li><div class="quickstart-step-copy"><span class="quickstart-number">05</span><h2>Stop and restart</h2><p>Press Ctrl+C in the terminal running the app, then stop PostgreSQL. Your local data stays on disk.</p><p>To continue later, run <code>npm run demo</code> from the demo directory. It restarts PostgreSQL and the app.</p></div><div class="quickstart-terminal"><span>After stopping the app with Ctrl+C</span><pre><code>npm run down</code></pre><span>To start again</span><pre><code>npm run demo</code></pre></div></li>
   </ol>
-  <section class="quickstart-next"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Read the calls behind the result.</h2><p>The CLI examples use the public TypeScript packages directly and create a fresh local tenant on each run. They work after setup, even without the web app, and are separate from your browser sandbox.</p><a data-analytics-event="github_click" href="https://github.com/Borecount/Borecount-demo/tree/main/examples">Explore the TypeScript examples →</a></div><div><h3>Stop and resume</h3><p>Press Ctrl+C in the app terminal, then stop PostgreSQL:</p><pre><code>npm run down</code></pre><p>Your data stays on disk. Run <code>npm run demo</code> to resume.</p><p><a data-analytics-event="docs_open" href="/guides/docs/QUICKSTART.md">Configuration &amp; troubleshooting →</a></p></div></section>
-  <p class="quickstart-footnote">Local evaluation with simulated funds. The examples use 100 minor units per demo credit. For deployment, follow the <a data-analytics-event="docs_open" href="https://github.com/Borecount/Borecount/blob/main/docs/integration/self-hosted-security.md">database roles and security guide</a>.</p>
-  <section class="quickstart-step-copy">
-    <h2>Try Borecount in your app</h2>
-    <p>Building prepaid credits for a Node.js app? I can help you try <code>reserve → capture / release</code> on one workflow in your test environment. Reach me at <a href="mailto:herman.klushin@gmail.com?subject=Borecount%20pilot%20request">herman.klushin@gmail.com</a> or on Telegram at <a href="https://t.me/ukrprotestant">@ukrprotestant</a>.</p>
+  <section class="quickstart-resources" aria-labelledby="quickstart-next-title">
+    <h2 id="quickstart-next-title">Continue from the examples</h2>
+    <p>Read the example source to see how to create accounts, post transactions, and reserve credits in your own TypeScript application.</p>
+    <ul>
+      <li><a data-analytics-event="github_click" href="https://github.com/Borecount/Borecount-demo/tree/main/examples">TypeScript example source →</a></li>
+      <li><a data-analytics-event="docs_open" href="/guides/docs/QUICKSTART.md">Local configuration and troubleshooting →</a></li>
+    </ul>
+    <p>This demo uses simulated funds, with 100 minor units per demo credit. Before deploying your own integration, review the <a data-analytics-event="docs_open" href="https://github.com/Borecount/Borecount/blob/main/docs/integration/self-hosted-security.md">database roles and security guide</a>.</p>
+  </section>
+  <section class="quickstart-contact" aria-labelledby="quickstart-contact-title">
+    <h2 id="quickstart-contact-title">Need help with your integration?</h2>
+    <p>I can help you evaluate Borecount for your use case, plan the integration, and work through implementation questions.</p>
+    <p>Contact me by <a href="mailto:herman.klushin@gmail.com?subject=Borecount%20pilot%20request">email</a> or on <a href="https://t.me/ukrprotestant">Telegram</a> to discuss your use case.</p>
   </section>
   <footer><a class="brand" href="/"><span class="mark">B</span>Borecount</a><p>Open-source double-entry ledger infrastructure.</p><div><a href="/">Overview</a><a data-analytics-event="demo_open" href="/console.html">Online demo</a><a href="/privacy.html">Privacy</a></div></footer>
 </main>
