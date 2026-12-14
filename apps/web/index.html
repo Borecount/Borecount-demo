@@ -61,6 +61,33 @@
     <div><strong><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 7 3v5c0 4-4 7-7 8-3-1-7-4-7-8V5z"/><path d="m6.5 10 2.5 2.5 4.5-5"/></svg>Protect balances</strong><span>Transactional concurrency controls</span></div>
     <div><strong><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10v15H4V3h2m1-1h6v3H7zM7 9h6m-6 4h6"/></svg>Trace every change</strong><span>Balanced postings and history</span></div>
   </div>
+  <section id="performance" class="benchmark-section" aria-labelledby="performance-title">
+    <div class="section-intro">
+      <h2 id="performance-title">Ledger performance on PostgreSQL 16</h2>
+      <p>One million historical postings, 25 workers, and a 20-connection pool. These benchmarks call Borecount’s application services directly and exclude HTTP.</p>
+    </div>
+    <dl class="benchmark-metrics">
+      <div>
+        <dt>Statement first page</dt>
+        <dd class="benchmark-value">1,205.4 <span>reads/s</span></dd>
+        <dd>25.5 ms p95</dd>
+      </div>
+      <div>
+        <dt>Postings to seeded accounts</dt>
+        <dd class="benchmark-value">114.5 <span>postings/s</span></dd>
+        <dd>552.5 ms p95</dd>
+      </div>
+      <div>
+        <dt>Grant-backed request lifecycle</dt>
+        <dd class="benchmark-value">23.3 <span>requests/s</span></dd>
+        <dd>3,047.4 ms p95</dd>
+      </div>
+    </dl>
+    <div class="benchmark-details">
+      <p>Median throughput and median per-run p95 across three runs per workload.</p>
+      <a class="button-link secondary" href="https://github.com/Borecount/Borecount/blob/main/docs/product/performance.md">Read the benchmark report</a>
+    </div>
+  </section>
   <section class="capabilities" aria-labelledby="balance-title">
     <div class="section-intro">
       <p class="eyebrow">THE ENGINEERING BEHIND EVERY BALANCE</p>
@@ -98,6 +125,7 @@
     <a class="brand" href="/"><span class="mark">B</span>Borecount</a>
     <p>Open-source double-entry ledger infrastructure.</p>
     <div class="icon-nav">
+      <a href="#performance">Performance</a>
       <a data-analytics-event="docs_open" href="/guides/index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C8 3.5 5 3 2 3v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V3c-3 0-6 .5-8 2Zm0 0v13"/></svg>Guides</a>
       <a data-analytics-event="github_click" href="https://github.com/Borecount/Borecount"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>GitHub</a>
       <a data-analytics-event="docs_open" href="/docs?demo=1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 5-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg>API docs</a>
